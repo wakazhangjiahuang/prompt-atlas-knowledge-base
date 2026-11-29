@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+dist/
+dist-static/
+gpt-prompt-atlas.html
+deliverables/

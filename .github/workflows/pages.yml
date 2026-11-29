@@ -1,0 +1,44 @@
+name: Publish prompt atlas to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Configure actual repository and website links
+        env:
+          ATLAS_REPOSITORY: ${{ github.repository }}
+          ATLAS_PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 scripts/configure_repository.py --repository "$ATLAS_REPOSITORY" --pages-url "$ATLAS_PAGES_URL"
+      - name: Build self-contained HTML
+        run: |
+          python3 scripts/build.py
+          python3 scripts/validate_knowledge.py --data knowledge/knowledge-base.json
+          node --check web/app.js
+          node --check web/demo-renderers.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-static
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
