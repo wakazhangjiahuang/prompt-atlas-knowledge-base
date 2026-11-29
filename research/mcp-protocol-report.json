@@ -1,0 +1,38 @@
+{
+  "testedAt": "2026-11-29T09:41:59.227616+00:00",
+  "result": "passed",
+  "command": "python tests/test_protocol.py (unittest runner captures report)",
+  "testGroups": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "durationSeconds": 0.791,
+  "transportEvidence": [
+    "Actual Python subprocess stdin/stdout exchange",
+    "Actual loopback HTTP requests to generated Worker through local Node bridge"
+  ],
+  "datasetScope": "65 synthetic protocol fixtures; full canonical data tested separately",
+  "checks": [
+    "Legacy initialize and initialized notification",
+    "Modern per-request metadata and discovery",
+    "All four tools and argument validation",
+    "Resources/read/list/templates and cursor pagination",
+    "Literal substitution with boundaries and sources",
+    "Definition needs-review rejection",
+    "Definition-ready but rule draft/unresolved/null rejection; get/list/search stay available",
+    "Reviewed-specific and legacy-absent-field compatibility",
+    "HTTP headers, Origin, negotiation, request body limit",
+    "HTML and JSON routes"
+  ],
+  "sourceSha256": {
+    "mcp/stdio_server.py": "cbbdb43eff824da0f767121767322505b15a119dfc223653d74cee8130064c83",
+    "mcp/worker-runtime.mjs": "bc49b5fa024a6cbe1cf0bf80bd0a14f764feafce5604a1a2c8a3f3d16ceffc6f",
+    "scripts/build_mcp.py": "143378939c1cfa8f7131c4269bdce0e1fb91a46d72596c6936fd6de959819723",
+    "scripts/smoke_mcp.py": "d3e4684b0a577a9dda866784cb16b47f6d7f6aad26b214dbb4713f09e5e36f8c",
+    "tests/test_protocol.py": "38b0f48ef7fac0919cd8f73b21dbc30fd37a26964cd6738a99fc0e330311fc92",
+    "tests/http_bridge.mjs": "c0354b22f99043ca2a4d2e9582a5f1a90df6d15d5dd86f5fd9217f4086bd1c5c"
+  },
+  "productionDeploymentVerified": false,
+  "modelEffectTesting": false,
+  "testOutput": "test_01_legacy_initialize_and_tools (atlas_final_protocol_tests.ProtocolTests.test_01_legacy_initialize_and_tools) ... ok\ntest_02_modern_discovery_and_metadata (atlas_final_protocol_tests.ProtocolTests.test_02_modern_discovery_and_metadata) ... ok\ntest_03_search_filters_and_exact_ranking (atlas_final_protocol_tests.ProtocolTests.test_03_search_filters_and_exact_ranking) ... ok\ntest_04_list_pagination_and_cursor_binding (atlas_final_protocol_tests.ProtocolTests.test_04_list_pagination_and_cursor_binding) ... ok\ntest_05_resource_list_pagination_read_and_templates (atlas_final_protocol_tests.ProtocolTests.test_05_resource_list_pagination_read_and_templates) ... ok\ntest_06_render_is_literal_and_includes_boundaries (atlas_final_protocol_tests.ProtocolTests.test_06_render_is_literal_and_includes_boundaries) ... ok\ntest_07_review_required_or_empty_instruction_cannot_render (atlas_final_protocol_tests.ProtocolTests.test_07_review_required_or_empty_instruction_cannot_render) ... ok\ntest_08_tool_parameter_failures (atlas_final_protocol_tests.ProtocolTests.test_08_tool_parameter_failures) ... ok\ntest_09_protocol_failures (atlas_final_protocol_tests.ProtocolTests.test_09_protocol_failures) ... ok\ntest_10_http_headers_and_origins (atlas_final_protocol_tests.ProtocolTests.test_10_http_headers_and_origins) ... ok\ntest_11_metadata_versions_and_notification (atlas_final_protocol_tests.ProtocolTests.test_11_metadata_versions_and_notification) ... ok\ntest_12_worker_routes_and_size_limit (atlas_final_protocol_tests.ProtocolTests.test_12_worker_routes_and_size_limit) ... ok\ntest_13_definition_ready_does_not_approve_draft_rule (atlas_final_protocol_tests.ProtocolTests.test_13_definition_ready_does_not_approve_draft_rule) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.791s\n\nOK\n"
+}

@@ -1,0 +1,34 @@
+{
+  "testedAt": "2026-11-29T10:38:05.063797+00:00",
+  "result": "passed",
+  "data": "/workspace/scratch/24d700bc80e3/github-release-wakazhangjiahuang/prompt-atlas-knowledge-base/knowledge/knowledge-base.json",
+  "dataSha256": "e03327fb561b1099e04a8dac152c2f755f185812983fc4dc6c9dae3bbe79d172",
+  "datasetVersion": "3.0.0",
+  "buildBytes": 19736196,
+  "definitionReadyCount": 1499,
+  "renderableCount": 133,
+  "transports": [
+    {
+      "transport": "stdio",
+      "itemCount": 1513,
+      "pages": 31,
+      "resources": 1518,
+      "getId": "kb-human-79a547",
+      "renderedId": "kb-human-79a547",
+      "blockedReviewId": "kb-ghost-ead6ef",
+      "blockedDraftId": "kb-rewrite-ac92c1"
+    },
+    {
+      "transport": "http",
+      "itemCount": 1513,
+      "pages": 31,
+      "resources": 1518,
+      "getId": "kb-human-79a547",
+      "renderedId": "kb-human-79a547",
+      "blockedReviewId": "kb-ghost-ead6ef",
+      "blockedDraftId": "kb-rewrite-ac92c1"
+    }
+  ],
+  "htmlAndJsonRoutes": "verified",
+  "productionDeploymentVerified": false
+}

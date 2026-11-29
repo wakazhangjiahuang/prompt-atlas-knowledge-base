@@ -1,0 +1,12 @@
+{
+  "name": "prompt-atlas-knowledge-base",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "dev": "node scripts/dev-server.mjs",
+    "test:mcp": "python3 tests/test_protocol.py"
+  },
+  "engines": {"node": ">=20"}
+}

@@ -1,0 +1,1622 @@
+{
+  "version": "2026-11-29.3",
+  "policy": "Concrete constructed examples. Match by code and optional family; do not automatically copy a family example onto unrelated labels.",
+  "recipes": [
+    {
+      "codes": [
+        "/human",
+        "HUMANIZE"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "业务背景：我们为婴童服饰和家纺品牌提供原创图案授权，支持按主题选款及定制。待改写原文：我们致力于通过多元化优质原创设计，为品牌赋能，打造美好生活。",
+      "exampleOutput": "我们为婴童服饰和家纺品牌提供原创图案授权。你可以按主题选图，也可以带着产品需求定制。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 1
+    },
+    {
+      "codes": [
+        "TABLE",
+        "/table",
+        "tabulate"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "示例条件：A方案为现成图案，3天可交付；B方案为定制图案，需15天；当前目标是下周完成样衣。",
+      "exampleOutput": {
+        "columns": [
+          "方案",
+          "交付时间",
+          "适用条件"
+        ],
+        "rows": [
+          [
+            "现成图案",
+            "3天",
+            "本周选款、下周打样"
+          ],
+          [
+            "定制图案",
+            "15天",
+            "需要独特主题，时间充足"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 2
+    },
+    {
+      "codes": [
+        "EL10",
+        "ELI5",
+        "ELI10",
+        "ELI5 / ELI10",
+        "/eli5",
+        "/eli10"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "解释：什么是无缝图案？假设读者第一次接触印花设计。",
+      "exampleOutput": "把一块图案当作地砖，向左右和上下重复铺开。接边处的线条、颜色和形状必须连上，才看不到拼接缝。四角相似并不等于四边连续。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 4,
+      "itemIds": [
+        "kb-eli5-ff7d98",
+        "kb-extension-eli5-6782b4"
+      ]
+    },
+    {
+      "codes": [
+        "FEYNMAN",
+        "/feynman",
+        "TEACHBACK"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "我的复述：无缝图案就是把图片复制很多次。",
+      "exampleOutput": {
+        "columns": [
+          "复述中的缺口",
+          "再解释一次"
+        ],
+        "rows": [
+          [
+            "只说了复制，没有说接边",
+            "复制后，上下左右对应的边缘要连续。"
+          ],
+          [
+            "还缺少验证动作",
+            "用2×2平铺检查，观察接缝和四角。"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 5
+    },
+    {
+      "codes": [
+        "SOCRATIC",
+        "/socratic",
+        "\\socratic"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "我觉得这10张设计已经不同了，因为每张颜色不一样。",
+      "exampleOutput": "先看一个问题：如果把这10张全部变成黑白，它们的角色关系、构图骨架和故事动作还有哪些差异？",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 6
+    },
+    {
+      "codes": [
+        "QUIZME",
+        "/quiz",
+        "quiz me"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "材料：无缝图案的上下、左右对应边缘需要连续；可用2×2平铺观察。请出一道入门单选题，并将答案放在独立区域。",
+      "exampleOutput": "题目：哪种检查能直接观察接边？\nA. 只看画面中央\nB. 只看四角动物是否相同\nC. 做2×2平铺并观察连接处\n\n答案与解释（作答后查看）：C。平铺会将原图边缘放到拼接中心，便于观察是否连续。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 7,
+      "excludeIds": [
+        "kb-quiz-adaptive-71c3fa"
+      ]
+    },
+    {
+      "codes": [
+        "JARGONIZE",
+        "/jargonize"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "原文：把图案四边接起来，复制后不要看到缝。",
+      "exampleOutput": "请检查最小重复单元的四向边界连续性，并通过2×2平铺验证接缝、跨边元素配对与负空间分布。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/shorten",
+        "\\shorten",
+        "SHORTEN"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "原文：请在周五下午五点之前，将已经确认的三款图案的源文件和预览图一起发送给我。如果有尚未确认的颜色，请在邮件中注明。",
+      "exampleOutput": "请于周五17:00前发送已确认的3款图案源文件和预览图，并注明待确认配色。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 8
+    },
+    {
+      "codes": [
+        "/mirror",
+        "\\mirror"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "样文：先把问题说清，再动手做。目标原文：我们将基于相应资料开展系统性整理与优化工作。",
+      "exampleOutput": "先读原始资料，再整理成能直接使用的版本。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "familyMatch": [
+        "tone"
+      ],
+      "featuredOrder": 9
+    },
+    {
+      "codes": [
+        "/mirror"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "我想做资产库，但担心资料太多、找不到合适的，也怕维护太费时间。",
+      "exampleOutput": {
+        "items": [
+          "目标：把现有资料变成能检索、能复用的资产。",
+          "担心：内容重复、选择困难、维护成本。",
+          "待确认：更常按用途查找，还是按来源查找？"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "familyMatch": [
+        "reflection"
+      ]
+    },
+    {
+      "codes": [
+        "/translate",
+        "\\translate",
+        "TRANSLATE"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "面向英语客户翻译：这组原创图案适合婴童床品，可按产品配色调整。",
+      "exampleOutput": "This original pattern collection is designed for baby and children’s bedding. Colors can be adapted to your product palette.",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 10
+    },
+    {
+      "codes": [
+        "TLDR",
+        "TL;DR",
+        "TL;DR:",
+        "/tldr"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "示例记录：A款已确认；B款等待客户配色意见；C款已交付；周五前必须决定是否先打样A款。",
+      "exampleOutput": {
+        "items": [
+          "已完成：C款交付；A款设计确认。",
+          "卡点：B款待配色反馈。",
+          "待决策：周五前确定是否先打样A款。"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 11,
+      "excludeIds": [
+        "kb-summary-preface-95e313"
+      ]
+    },
+    {
+      "codes": [
+        "BLUF",
+        "/bluf"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "示例条件：A款已确认，B款还需反馈，样衣时间紧。请给负责人一段建议。",
+      "exampleOutput": "建议先打样A款。它已完成确认，可以按当前进度推进；B款待反馈后再排期，避免影响首轮样衣。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 12
+    },
+    {
+      "codes": [
+        "CHECKLIST",
+        "/checklist"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "验收一份用于选款的图案交付。",
+      "exampleOutput": {
+        "items": [
+          "图案名称与版本号一致",
+          "源文件和预览图均可打开",
+          "图案比例与约定规格一致",
+          "重复单元完成平铺检查",
+          "未确认项已单独列明"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 13
+    },
+    {
+      "codes": [
+        "/extract",
+        "EXTRACT"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "示例原文：记录A：兔兔花园，3款，11月30日交预览。记录B：冬日小熊，2款，交期未定。",
+      "exampleOutput": {
+        "columns": [
+          "主题",
+          "数量",
+          "交期",
+          "位置"
+        ],
+        "rows": [
+          [
+            "兔兔花园",
+            "3款",
+            "11月30日",
+            "记录A"
+          ],
+          [
+            "冬日小熊",
+            "2款",
+            "未定",
+            "记录B"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "X10THINK"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "我要优先扩大图案数量，还是先优化现有图案的检索？",
+      "exampleOutput": {
+        "columns": [
+          "路径",
+          "成立条件",
+          "先验证什么"
+        ],
+        "rows": [
+          [
+            "扩大数量",
+            "现有主题供给确有缺口",
+            "客户最近找不到哪些主题"
+          ],
+          [
+            "优化检索",
+            "已有内容够用但难找",
+            "用5个真实任务测查找时间"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 14
+    },
+    {
+      "codes": [
+        "FIRST PRINCIPLES",
+        "/firstprinciples"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "判断：图案库必须先做到1000张才有价值。",
+      "exampleOutput": {
+        "columns": [
+          "拆分",
+          "内容"
+        ],
+        "rows": [
+          [
+            "目标",
+            "让采购快速找到可用图案"
+          ],
+          [
+            "必要条件",
+            "覆盖需求、预览清楚、授权信息明确"
+          ],
+          [
+            "未经验证的假设",
+            "数量达到1000张才有价值"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "PROSCONS",
+        "/proscons",
+        "pros-cons"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "比较自建图库与共享文件夹，场景为团队每周选款。",
+      "exampleOutput": {
+        "columns": [
+          "选项",
+          "优势",
+          "代价"
+        ],
+        "rows": [
+          [
+            "交互图库",
+            "可按主题筛选，有清晰预览",
+            "需要维护结构化清单"
+          ],
+          [
+            "共享文件夹",
+            "建立快，直接保存文件",
+            "分类和版本需要人工约定"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "STEELMAN",
+        "/steelman"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "我的观点：所有资料都应放到一个页面。请提出最有力的反方。",
+      "exampleOutput": "资料集中便于维护，但单页承载所有内容会增加查找负担。更强的方案是统一数据，按使用任务提供不同入口，并保留全量检索。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "PREMORTEM",
+        "PRE-MORTEM",
+        "/premortem"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "假设三个月后资产库没人用，倒推可能原因。",
+      "exampleOutput": {
+        "columns": [
+          "失败路径",
+          "早期信号",
+          "预防动作"
+        ],
+        "rows": [
+          [
+            "分类不合实际任务",
+            "频繁依赖人工问人",
+            "用真实选款任务校验分类"
+          ],
+          [
+            "预览与源文件脱节",
+            "选中后找不到对应文件",
+            "每条资产绑定固定ID和路径"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "KILLCRITIC",
+        "REDTEAM",
+        "/redteam"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "方案：将2000条资料原样复制到网页，增加全局搜索即可。",
+      "exampleOutput": {
+        "items": [
+          "重复内容会让搜索结果拥挤：先归一来源与同义词。",
+          "标题不能证明用途：每类提供具体输入和输出样例。",
+          "无法回查会削弱可信度：保留原文位置与版本。"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 15
+    },
+    {
+      "codes": [
+        "FACTCHECK",
+        "/factcheck",
+        "\\factcheck"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "示例材料写“预计周五交付”，报告却写“周五已完成交付”。",
+      "exampleOutput": {
+        "columns": [
+          "主张",
+          "材料支持",
+          "处理"
+        ],
+        "rows": [
+          [
+            "周五已完成交付",
+            "材料只说明预计时间",
+            "改为预计周五交付，完成状态待确认"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 16
+    },
+    {
+      "codes": [
+        "\\evidence",
+        "/evidence"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "假设提供的作者原文确实列出某简称及用途，但没有量化实验、模型覆盖范围或独立对照记录。请判断哪些主张能确认。",
+      "exampleOutput": {
+        "columns": [
+          "可确认",
+          "尚不能确认"
+        ],
+        "rows": [
+          [
+            "作者公开发布过该名称",
+            "固定提升10倍"
+          ],
+          [
+            "作者给出一段用途定义",
+            "所有模型都按同一方式识别"
+          ],
+          [
+            "可以改写为明确任务要求",
+            "已经完成独立对照实验"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "ALT3",
+        "/alt3"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "为儿童图案创作3个核心情节不同的场景。",
+      "exampleOutput": {
+        "columns": [
+          "方案",
+          "主角",
+          "故事锚点"
+        ],
+        "rows": [
+          [
+            "风中的来信",
+            "小兔子",
+            "风筝带回一封信"
+          ],
+          [
+            "种子修理铺",
+            "小熊",
+            "给破裂花盆做修补"
+          ],
+          [
+            "音乐野餐",
+            "小羊",
+            "把餐具变成小乐器"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "featuredOrder": 17
+    },
+    {
+      "codes": [
+        "IDEAS10",
+        "/ideas10"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "为小熊与小兔的儿童小场景提出10个不同故事起点。",
+      "exampleOutput": {
+        "items": [
+          "罐头电话",
+          "雨后借伞",
+          "修理风筝",
+          "搭建鸟舍",
+          "分一块饼干",
+          "寻找丢失的纽扣",
+          "给种子搬家",
+          "月光读书会",
+          "推小车赶集",
+          "为雪人织围巾"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "HOOKS10",
+        "/hooks"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "为介绍图案资产库的视频设计开场，主题是快速找到合适图案。",
+      "exampleOutput": {
+        "items": [
+          "找一张图比画一张还费劲？先改查找方式。",
+          "100个文件夹里，怎样一次筛出春季图案？",
+          "先看真实预览，再决定打开哪份源文件。",
+          "记不住文件名，也能靠用途找到那张图。",
+          "同一设计有5个版本，怎样一眼认出确认版？",
+          "把主题、产品和状态放在一起筛，选款会更快。",
+          "预览图看中了，源文件为什么总是找不到？",
+          "一份选款清单，能不能连回每张图的原件？",
+          "别再反复翻旧聊天：让图案与客户需求对应起来。",
+          "给你一个真实选款任务，试试能否在图库里直接找到。"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "STEP-BY-STEP",
+        "STEPS",
+        "/step",
+        "\\step"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "把旧文件夹整理成可检索图案库。",
+      "exampleOutput": {
+        "items": [
+          "1. 列出文件、格式和版本",
+          "2. 为每张图分配稳定ID",
+          "3. 按真实选款任务制定分类",
+          "4. 绑定预览图、源文件和来源",
+          "5. 用5个真实查找任务验收"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "excludeIds": [
+        "kb-reasoning-summary-2e93b5"
+      ]
+    },
+    {
+      "codes": [
+        "SOP",
+        "/sop"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "把每周新增图案的入库流程写成规程。",
+      "exampleOutput": {
+        "columns": [
+          "环节",
+          "产物",
+          "通过条件"
+        ],
+        "rows": [
+          [
+            "命名与去重",
+            "资产记录",
+            "ID唯一，版本明确"
+          ],
+          [
+            "预览生成",
+            "缩略图与平铺图",
+            "与源文件一致"
+          ],
+          [
+            "发布入库",
+            "更新清单",
+            "搜索可找到，文件可下载"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "NEXTSTEP",
+        "/nextstep"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "当前有300张图案，文件名混乱；目标是本周让团队能按主题找图。",
+      "exampleOutput": "下一步：先选20张常用图案，统一记录“ID、主题、预览、源文件”。用一次真实选款检验字段是否足够，再批量处理。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "ToT",
+        "Tree of Thoughts"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "为有多个取舍的选款流程比较可行路径。",
+      "exampleOutput": {
+        "columns": [
+          "分支",
+          "检查",
+          "下一步"
+        ],
+        "rows": [
+          [
+            "先按主题筛",
+            "主题是否覆盖需求",
+            "保留最相关的两组"
+          ],
+          [
+            "先按产品筛",
+            "比例与规格是否适配",
+            "排除不适配的候选"
+          ],
+          [
+            "先按风格筛",
+            "同系列是否一致",
+            "比较角色与线条差异"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "CoVe",
+        "Chain-of-Verification"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "假设记录：交付共20份文件，已打开检查12份，其中1份缺权利说明；尚无发布记录。待核初稿：所有素材已经通过验收，可立即发布。",
+      "exampleOutput": {
+        "columns": [
+          "核验问题",
+          "已提供证据",
+          "修订结论"
+        ],
+        "rows": [
+          [
+            "20份都能打开吗",
+            "只有12份的打开检查记录",
+            "12份通过文件打开检查；其余8份待查"
+          ],
+          [
+            "权利信息齐全吗",
+            "已检查的12份中有1份缺说明",
+            "缺说明项保持待核，不写全部合规"
+          ],
+          [
+            "网页已经上线吗",
+            "没有发布记录",
+            "尚未证明上线，不提供虚构访问链接"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "Self-Refine",
+        "SELFREFINE"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "示例事实：本库面向设计与采购人员，支持按主题、风格、用途筛选，查看具体样例和复制指令。初稿：本库为各行各业提供全面专业的强大支持。请按受众明确、价值可观察、下一步清楚三项标准反馈后修订。",
+      "exampleOutput": {
+        "columns": [
+          "评审",
+          "修订"
+        ],
+        "rows": [
+          [
+            "受众不明确",
+            "面向经常选图的设计和采购人员"
+          ],
+          [
+            "价值不可观察",
+            "按主题、风格和用途筛选，直接看样例"
+          ],
+          [
+            "下一步不清楚",
+            "先选一个任务，再复制完整指令"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "Few-shot",
+        "FEWSHOT"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "示范1：小兔在花园浇水 → 兔兔花园｜浇水时光。示范2：小熊在窗边读书 → 小熊日常｜窗边阅读。新输入：小羊在野餐垫上弹琴。请沿用“角色场景｜活动名称”格式。",
+      "exampleOutput": {
+        "columns": [
+          "新输入",
+          "依照范例输出"
+        ],
+        "rows": [
+          [
+            "小羊在野餐垫上弹琴",
+            "小羊野餐｜午后琴声"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "Web search"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "需要确认一项当前产品功能的入口。",
+      "exampleOutput": {
+        "columns": [
+          "查询动作",
+          "预期记录"
+        ],
+        "rows": [
+          [
+            "查官方帮助页面",
+            "原始URL与更新时间"
+          ],
+          [
+            "定位有关段落",
+            "功能入口及适用条件"
+          ],
+          [
+            "与当前界面对照",
+            "已确认或待确认状态"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "操作流程示例；本卡不会替你启动联网工具。"
+    },
+    {
+      "codes": [
+        "/Deepresearch"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "研究一批候选工具是否适合团队的实际工作。",
+      "exampleOutput": {
+        "items": [
+          "明确代表任务和必须条件",
+          "检索多份原始材料",
+          "比较实现、许可与采用缺口",
+          "回查决定结论的证据",
+          "输出带来源的选择依据"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "使用场景示例；需要在可用的产品入口中启动。",
+      "familyMatch": [
+        "official-search"
+      ]
+    },
+    {
+      "codes": [
+        "@study"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "学习目标：理解为什么接缝检查要用平铺。",
+      "exampleOutput": "示例互动：先观察一张图的右边缘，再把另一张副本接在右侧。你现在能看到哪一条原先不在画面中央的边界？",
+      "exampleProvenance": "constructed",
+      "exampleNote": "学习场景示例；不表示本页已启动官方学习功能。"
+    },
+    {
+      "codes": [
+        "Thinking"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "任务涉及多项限制，希望选择账户提供的思考级别。",
+      "exampleOutput": {
+        "items": [
+          "先查看当前模型可用的设置",
+          "按任务复杂度选择界面提供的选项",
+          "比较结果是否满足约束",
+          "不把某个短词当作设置已改变的证据"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "设置使用示例；本卡不会改变模型配置。",
+      "familyMatch": [
+        "official-thinking"
+      ]
+    },
+    {
+      "codes": [
+        "Custom Instructions"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "长期偏好：回复简体中文；先给结论；涉及数据时注明来源；不要用空泛赞美。",
+      "exampleOutput": "示例保存内容：默认用简体中文。结论先行，随后说明依据。未知信息明确标注；数据与具体事实保留可回查来源。 不用空泛赞美。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "偏好内容示例；本页不会自动修改账户设置。"
+    },
+    {
+      "codes": [
+        "STYLE-LOCK"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "假设参考可见特征：圆润小动物、细棕色轮廓、薄水彩铺色、奶油底留白、局部纸纹；新作把花园浇水改为窗边读书。请写系列画法约定。",
+      "exampleOutput": {
+        "items": [
+          "保留圆润的角色概括和细棕色轮廓，不加粗黑描边",
+          "保留透明薄水彩、局部纸纹和奶油色大留白",
+          "把动作改成读书，新增窗台、书本与坐垫，重新组织角色关系",
+          "对照检查线条粗细、颜料透明感、底色与留白节奏；不要求复制原构图"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "ACCEPTANCE"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "为一个待交付的图案库设计验收表；目前尚未执行验收。",
+      "exampleOutput": {
+        "columns": [
+          "要求",
+          "待检查的证据",
+          "当前状态"
+        ],
+        "rows": [
+          [
+            "按主题找图",
+            "真实关键词得到对应结果",
+            "未验证"
+          ],
+          [
+            "预览对应源文件",
+            "资产ID和文件路径匹配",
+            "未验证"
+          ],
+          [
+            "复制当前指令",
+            "剪贴板等于修改后的文本",
+            "未验证"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "AIDA",
+        "/aida"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "示例产品：一个能按主题检索、直接查看样例的资产库。",
+      "exampleOutput": {
+        "columns": [
+          "阶段",
+          "示例内容"
+        ],
+        "rows": [
+          [
+            "注意",
+            "找图总在翻文件夹？"
+          ],
+          [
+            "兴趣",
+            "用主题和用途直接筛选"
+          ],
+          [
+            "价值",
+            "看见真实样例后再决定"
+          ],
+          [
+            "行动",
+            "先试一次你的常用查找任务"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "PAS",
+        "/pas"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "说明团队在旧资料中反复找同一份文件的问题。",
+      "exampleOutput": {
+        "columns": [
+          "部分",
+          "示例"
+        ],
+        "rows": [
+          [
+            "问题",
+            "同一张图散落在多个文件夹"
+          ],
+          [
+            "影响",
+            "选错版本、重复询问"
+          ],
+          [
+            "解决",
+            "统一资产ID、版本和预览入口"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "SWOT",
+        "/swot"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "假设条件：团队熟悉作品与客户任务，但历史命名不一致；客户开始要求在线选款；外部销售平台可能调整接口。请做SWOT。",
+      "exampleOutput": {
+        "columns": [
+          "维度",
+          "依据示例条件的判断"
+        ],
+        "rows": [
+          [
+            "S 优势（内部）",
+            "熟悉既有作品与客户任务"
+          ],
+          [
+            "W 弱点（内部）",
+            "历史命名不一致，检索有阻力"
+          ],
+          [
+            "O 机会（外部）",
+            "客户出现在线选款需求"
+          ],
+          [
+            "T 威胁（外部）",
+            "平台接口变化可能影响外部渠道联动"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "SCAMPER",
+        "/scamper"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "让“花园浇水”主题产生实质变化。",
+      "exampleOutput": {
+        "items": [
+          "替换 Substitute：用雨水收集器代替水壶",
+          "组合 Combine：浇水与送信发生在同一场景",
+          "迁用 Adapt：借鉴野餐分工，让每个角色负责一组花盆",
+          "调整 Modify：把小花盆放大成角色能走入的花房",
+          "改变用途 Put to other uses：让旧茶壶成为育苗容器",
+          "删减 Eliminate：去掉工作台，只保留角色与一朵大花",
+          "重排 Reverse/Rearrange：花盆移到车顶，角色从车窗向外浇水"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/json",
+        "JSON"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "示例记录：名称“兔兔花园”，主题春季，已确认。",
+      "exampleOutput": "{\n  \"name\": \"兔兔花园\",\n  \"theme\": \"春季\",\n  \"status\": \"已确认\"\n}",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "excludeIds": [
+        "kb-extension-repair-json-516a20"
+      ]
+    },
+    {
+      "codes": [
+        "/csv",
+        "CSV"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "原始两行：兔兔花园，春季；小熊雪日，冬季。用name和theme作为列名导出CSV。",
+      "exampleOutput": "name,theme\n兔兔花园,春季\n小熊雪日,冬季",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/sql",
+        "SQL"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "从assets表查找春季主题，按更新时间排序。",
+      "exampleOutput": "SELECT id, name\nFROM assets\nWHERE theme = '春季'\nORDER BY updated_at DESC;",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/regex",
+        "REGEX"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "示例规则：资产ID由PAT-和四位数字组成。",
+      "exampleOutput": "^PAT-\\d{4}$\n\n匹配：PAT-0012\n不匹配：PAT-12",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "\\linebyline",
+        "/linebyline"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "逐行解释：\nitems = [2, 4, 6]\ntotal = sum(items)",
+      "exampleOutput": {
+        "columns": [
+          "代码",
+          "解释"
+        ],
+        "rows": [
+          [
+            "items = [2, 4, 6]",
+            "建立一个包含3个整数的列表"
+          ],
+          [
+            "total = sum(items)",
+            "将三个数相加，结果为12"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "\\comment",
+        "/comment"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "为以下语句添加说明，保留逻辑：total = sum(items)",
+      "exampleOutput": "# 汇总列表中的数值，不改变原计算方式。\ntotal = sum(items)",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/debug",
+        "DEBUG"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "代码：numbers = []\naverage = sum(numbers) / len(numbers)",
+      "exampleOutput": {
+        "columns": [
+          "发现",
+          "最小处理"
+        ],
+        "rows": [
+          [
+            "空列表导致除以零",
+            "先处理列表为空的分支"
+          ],
+          [
+            "还需明确产品要求",
+            "无数据时返回None、提示或报错，按约定选择"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/test",
+        "TEST"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "测试函数：非空列表返回平均值，空列表返回None。",
+      "exampleOutput": {
+        "columns": [
+          "输入",
+          "预期"
+        ],
+        "rows": [
+          [
+            "[2, 4, 6]",
+            "4"
+          ],
+          [
+            "[5]",
+            "5"
+          ],
+          [
+            "[]",
+            "None"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/Commit"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "实际修改：新增空结果提示，并保留原筛选状态。",
+      "exampleOutput": "fix: add empty-result message and preserve filters",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/PR"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "示例变更记录：资产库新增主题筛选和无匹配结果提示；已手工检查有结果与无结果两种情况；未检查手机。请写PR说明。",
+      "exampleOutput": {
+        "items": [
+          "问题：用户需要逐项翻找主题",
+          "修改：增加主题筛选和空状态提示",
+          "验证：已手工检查有结果与无结果",
+          "待验证：尚未进行移动设备检查"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/Changelogs"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "本次实际修改：增加收藏、修复筛选后的页码、更新来源字段。",
+      "exampleOutput": {
+        "items": [
+          "新增：收藏常用条目",
+          "修复：筛选后从第一页显示",
+          "更新：每条内容保留来源定位"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/Docs"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "接口事实：函数签名search(query, category=None)，query是检索词，category是可选分类；返回匹配条目列表，无匹配时返回空列表。请补充调用文档。",
+      "exampleOutput": "search(query, category=None)\n\n参数：query为检索词；category可选。\n返回：匹配条目的列表。\n无结果：返回空列表。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/flashcards",
+        "FLASHCARDS"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "材料：repeat是可重复铺排的最小图案单元；tile是用于平铺的图块。",
+      "exampleOutput": {
+        "columns": [
+          "正面",
+          "背面"
+        ],
+        "rows": [
+          [
+            "什么是repeat？",
+            "可重复铺排的最小图案单元"
+          ],
+          [
+            "什么是tile？",
+            "用于平铺的图块"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/analogy",
+        "ANALOGY"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "用熟悉的事物解释“资产清单”和“资产文件”的关系。",
+      "exampleOutput": "资产清单像图书目录，文件像书本。目录告诉你内容是什么、放在哪里；目录中的名字本身并不是那本书。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/mnemonic",
+        "MNEMONIC"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "记住入库时要检查：名称、版本、预览、来源。",
+      "exampleOutput": "记忆提示：名—版—览—源。先确认是哪件资产，再区分版本，查看预览，最后回查来源。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/roadmap"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "目标：用4周建立一个可用的小型资产库。",
+      "exampleOutput": {
+        "items": [
+          "第1周：整理20个代表资产",
+          "第2周：验证分类与预览",
+          "第3周：批量导入并去重",
+          "第4周：用真实任务验收并明确维护人"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。",
+      "familyMatch": [
+        "project"
+      ]
+    },
+    {
+      "codes": [
+        "/prioritize",
+        "PRIORITIZE"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "待办：加动画、修复打不开的源文件、增加收藏。",
+      "exampleOutput": {
+        "columns": [
+          "优先级",
+          "任务",
+          "理由"
+        ],
+        "rows": [
+          [
+            "P0",
+            "修复文件访问",
+            "阻碍核心使用"
+          ],
+          [
+            "P1",
+            "增加收藏",
+            "降低重复查找成本"
+          ],
+          [
+            "P2",
+            "装饰动画",
+            "对任务完成影响较小"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/email",
+        "EMAIL"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "给客户发一封选款确认邮件。已知条件：以附件发送3款预览；请客户周五前反馈配色；已约定收到反馈后整理下一版。",
+      "exampleOutput": "你好，附件是本轮3款图案预览。请于周五前确认需要调整的配色，并标注对应款号；收到反馈后我们会整理下一版。谢谢。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/agenda",
+        "AGENDA"
+      ],
+      "exampleKind": "checklist",
+      "exampleInput": "安排一次30分钟的图案库评审会。",
+      "exampleOutput": {
+        "items": [
+          "5分钟：确认本次使用任务",
+          "10分钟：现场完成主题查找",
+          "10分钟：记录卡点与决定修改项",
+          "5分钟：明确负责人和验收日期"
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/faq",
+        "FAQ"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "已知产品机制：离线包内含全部本地内容，外链需联网；收藏保存在当前浏览器，不跨设备同步；短词需要明确任务定义和相应工具能力。请编写FAQ。",
+      "exampleOutput": {
+        "columns": [
+          "问题",
+          "回答"
+        ],
+        "rows": [
+          [
+            "能离线用吗？",
+            "离线包内的内容可以；外部来源链接需要联网。"
+          ],
+          [
+            "收藏会同步吗？",
+            "本地收藏只保存在当前浏览器。"
+          ],
+          [
+            "短词会自动执行吗？",
+            "需要明确任务定义和相应工具能力。"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/rubric",
+        "RUBRIC"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "评价一份资料总结是否可用。",
+      "exampleOutput": {
+        "columns": [
+          "维度",
+          "0分",
+          "1分",
+          "2分"
+        ],
+        "rows": [
+          [
+            "准确性",
+            "关键事实错漏",
+            "个别次要遗漏",
+            "与所给材料一致"
+          ],
+          [
+            "可追溯",
+            "无来源位置",
+            "部分判断可回查",
+            "关键判断均可回查"
+          ],
+          [
+            "可执行",
+            "没有行动",
+            "有行动但缺产物",
+            "动作、产物与完成条件清楚"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/assumptions",
+        "ASSUMPTIONS"
+      ],
+      "exampleKind": "table",
+      "exampleInput": "假设：加搜索框就能解决找图困难。",
+      "exampleOutput": {
+        "columns": [
+          "前提",
+          "检验方法"
+        ],
+        "rows": [
+          [
+            "用户知道搜索词",
+            "观察5次真实查找"
+          ],
+          [
+            "名称包含主题信息",
+            "抽查20条元数据"
+          ],
+          [
+            "重复项不会干扰",
+            "检查同一查询的前10条结果"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/clarify",
+        "CLARIFY"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "原文：他们说这个尽快给那边。已知背景：设计组需在周五17:00前把已确认的A款源文件发给生产组。请据此澄清句子。",
+      "exampleOutput": "设计组请在周五17:00前，将已确认的A款源文件发送给生产组。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/prompt",
+        "PROMPT"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "需求：把工作室简介改写给采购负责人阅读，150字以内，保留事实，不虚构案例；说明服务对象、提供什么、如何合作。请把“帮我改文案”展开成完整Prompt。",
+      "exampleOutput": "目标：让采购负责人快速看懂。\n输入：工作室简介原文。\n约束：保留事实，不虚构案例。\n输出：150字内简介。\n验收：说清服务对象、提供什么、如何合作。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/watercolor",
+        "WATERCOLOR"
+      ],
+      "exampleKind": "image",
+      "exampleInput": "原创示例任务：小兔穿蓝色背带裤，在花园工作台旁给雏菊浇水；保留细线和薄水彩。",
+      "exampleOutput": "",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次生成的原创素材示例，不是原作者短码效果的复现或对照实验。",
+      "exampleMedia": {
+        "images": [
+          {
+            "assetId": "watercolor-rabbit",
+            "src": "assets/examples/watercolor-rabbit.png",
+            "alt": "水彩小场景",
+            "caption": "水彩小场景"
+          }
+        ]
+      },
+      "featuredOrder": 3
+    },
+    {
+      "codes": [
+        "/paper cut 3d"
+      ],
+      "exampleKind": "image",
+      "exampleInput": "原创示例任务：用彩纸拼贴表现小熊与草莓盆栽，保留真实纸层与清楚轮廓。",
+      "exampleOutput": "",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次生成的原创素材示例，不是原作者短码效果的复现或对照实验。",
+      "exampleMedia": {
+        "images": [
+          {
+            "assetId": "paper-cut-garden",
+            "src": "assets/examples/paper-cut-garden.png",
+            "alt": "剪纸材质",
+            "caption": "剪纸材质"
+          }
+        ]
+      },
+      "featuredOrder": 18,
+      "familyMatch": [
+        "material"
+      ]
+    },
+    {
+      "codes": [
+        "/productphoto"
+      ],
+      "exampleKind": "image",
+      "exampleInput": "原创示例任务：用柔和窗光拍摄浅鼠尾草绿陶瓷杯碟，保留釉面、接触阴影和完整结构。",
+      "exampleOutput": "",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次生成的原创素材示例，不是原作者短码效果的复现或对照实验。",
+      "exampleMedia": {
+        "images": [
+          {
+            "assetId": "ceramic-studio",
+            "src": "assets/examples/ceramic-studio.png",
+            "alt": "产品摄影",
+            "caption": "产品摄影"
+          }
+        ]
+      },
+      "featuredOrder": 19,
+      "familyMatch": [
+        "product"
+      ]
+    },
+    {
+      "codes": [
+        "EL10"
+      ],
+      "itemIds": [
+        "kb-el10-b6e193"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "用有少量专业细节的入门说明，解释无缝图案。",
+      "exampleOutput": "无缝图案由可重复的图块组成。把一个图块向左右、上下平移后，接边处的线条与颜色应继续衔接；仅有四角相似不够。用2×2或3×3平铺观察拼接位置，能帮助检查断线、色块和重复节奏。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "ELI10"
+      ],
+      "itemIds": [
+        "kb-eli10-a3aa44"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "面向约10岁孩子解释：为什么正方形能铺满地面，圆形却会留缝？",
+      "exampleOutput": "把正方形像积木一样一行一行摆：直边能贴紧，四个角碰在一起刚好围成一圈。圆形没有直边，几个圆靠在一起时，中间仍会留下小空隙。可以剪几个纸片亲手试一试。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/JSON"
+      ],
+      "itemIds": [
+        "kb-extension-repair-json-516a20"
+      ],
+      "exampleKind": "code",
+      "exampleInput": "修复JSON语法，保留已有值：{name: \"兔兔花园\", \"theme\": \"春季\",}",
+      "exampleOutput": "{\n  \"name\": \"兔兔花园\",\n  \"theme\": \"春季\"\n}",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "/steps"
+      ],
+      "itemIds": [
+        "kb-reasoning-summary-2e93b5"
+      ],
+      "exampleKind": "comparison",
+      "exampleInput": "假设有1500张图，用户需按主题和产品筛选。用高层分析摘要比较文件夹与图库。",
+      "exampleOutput": {
+        "columns": [
+          "判断环节",
+          "摘要"
+        ],
+        "rows": [
+          [
+            "目标",
+            "同时按多个维度找到可用图"
+          ],
+          [
+            "依据",
+            "单层文件夹难以表达多维组合"
+          ],
+          [
+            "取舍",
+            "图库需要维护标签，但可组合筛选"
+          ],
+          [
+            "结论",
+            "先以真实选款任务验证最小图库"
+          ]
+        ]
+      },
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    },
+    {
+      "codes": [
+        "Thinking"
+      ],
+      "itemIds": [
+        "kb-thinking-6ee164"
+      ],
+      "exampleKind": "text",
+      "exampleInput": "给出简洁的决策分析摘要：样衣7天后要交，现成图3天可交，定制需15天。",
+      "exampleOutput": "约束是7天内完成样衣。现成图的交付时间满足前置条件，定制周期超出期限；因此先确认现成图是否符合主题与规格，再安排打样。此结论依赖所给工期，未估算印制时间。",
+      "exampleProvenance": "constructed",
+      "exampleNote": "本次编写的用途示例；不是该简称的模型效果测试。"
+    }
+  ]
+}

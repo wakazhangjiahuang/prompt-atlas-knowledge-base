@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="先看具体样例，再选择提示词。查找用途、编辑指令、追溯来源的应用图库。">
+  <title>Prompt Atlas · 提示词应用图库</title>
+  <link rel="stylesheet" href="./app.css">
+  <script>window.KNOWLEDGE_DATA = __KNOWLEDGE_DATA__;</script>
+  <script src="./demo-renderers.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#gallery" aria-label="Prompt Atlas 首页"><span class="brand-mark" aria-hidden="true">p.</span><span>Prompt Atlas</span></a>
+      <nav class="main-nav" role="tablist" aria-label="主导航">
+        <button id="tab-gallery" class="nav-tab is-active" data-action="navigate" data-page="gallery" role="tab" aria-controls="view-gallery" aria-selected="true">应用图库</button>
+        <button id="tab-knowledge" class="nav-tab" data-action="navigate" data-page="knowledge" role="tab" aria-controls="view-knowledge" aria-selected="false">全部知识</button>
+        <button id="tab-sources" class="nav-tab" data-action="navigate" data-page="sources" role="tab" aria-controls="view-sources" aria-selected="false">来源</button>
+        <button id="tab-mcp" class="nav-tab" data-action="navigate" data-page="mcp" role="tab" aria-controls="view-mcp" aria-selected="false">MCP</button>
+        <button id="tab-build" class="nav-tab" data-action="navigate" data-page="build" role="tab" aria-controls="view-build" aria-selected="false">构建 Prompt</button>
+      </nav>
+      <div class="header-actions"><button class="text-button" data-action="toggle-favorites" id="header-favorites"><span data-icon="star"></span><span>收藏</span><span class="small-count" id="header-favorite-count">0</span></button></div>
+    </div>
+  </header>
+  <main class="page-shell" id="main">
+    <noscript><p class="notice">请启用 JavaScript 查看样例、搜索条目及编辑指令。</p></noscript>
+    <section id="view-gallery" role="tabpanel" aria-labelledby="tab-gallery">
+      <div class="page-heading gallery-heading"><div><p class="eyebrow">提示词应用图库</p><h1>看见用途，再选择指令。</h1><p class="intro" id="gallery-intro">用具体的输入与输出理解用途，再把指令带入你的工作。</p><button class="text-button gallery-all-link" data-action="navigate" data-page="knowledge">查看全部知识 <span aria-hidden="true">→</span></button></div><div class="quiet-stats" id="gallery-stats"></div></div>
+      <div class="filter-bar" id="gallery-filterbar"><div class="search-field"><span data-icon="search"></span><label class="sr-only" for="gallery-query">搜索名称、用途或别名</label><input id="gallery-query" type="search" placeholder="搜索名称、用途或别名" autocomplete="off"></div><label class="sr-only" for="gallery-category">图库分类</label><select id="gallery-category"><option value="all">全部分类</option></select><label class="sr-only" for="gallery-source">图库来源</label><select id="gallery-source"><option value="all">全部来源</option></select><label class="sr-only" for="gallery-example">样例类型</label><select id="gallery-example"><option value="all">全部样例</option><option value="text">文字</option><option value="table">表格</option><option value="comparison">方案对照</option><option value="checklist">步骤清单</option><option value="code">代码格式</option><option value="image">图像</option></select><button class="filter-icon" data-action="gallery-favorites" id="gallery-favorites" aria-label="只看收藏" aria-pressed="false"><span data-icon="star"></span></button></div>
+      <div class="results-bar"><p id="gallery-result-count" aria-live="polite"></p><div><button class="text-button" data-action="reset-gallery">重置筛选</button><button class="text-button" data-action="export-current"><span data-icon="download"></span>导出筛选</button></div></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="pagination" id="gallery-pagination"></div>
+    </section>
+
+    <section id="view-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" hidden>
+      <div class="page-heading"><div><p class="eyebrow">完整索引</p><h1>全部知识。</h1><p class="intro">规范条目和原始来源记录分别查看。同名异义、别名与出处保持可追溯。</p></div><div class="quiet-stats" id="knowledge-stats"></div></div>
+      <div class="index-modes" role="group" aria-label="知识索引类型"><button class="segment is-active" data-action="knowledge-mode" data-mode="canonical" aria-pressed="true">规范条目 <span id="canonical-count"></span></button><button class="segment" data-action="knowledge-mode" data-mode="records" aria-pressed="false">来源记录 <span id="source-record-count"></span></button></div>
+      <div class="filter-bar"><div class="search-field"><span data-icon="search"></span><label class="sr-only" for="knowledge-query">搜索全部知识</label><input id="knowledge-query" type="search" placeholder="搜索代码、中文用途或原始写法" autocomplete="off"></div><label class="sr-only" for="knowledge-category">知识分类</label><select id="knowledge-category"><option value="all">全部分类</option></select><label class="sr-only" for="knowledge-source">知识来源</label><select id="knowledge-source"><option value="all">全部来源</option></select><button class="text-button" data-action="reset-knowledge">重置</button></div>
+      <div class="results-bar"><p id="knowledge-result-count" aria-live="polite"></p><div><button class="text-button" data-action="export-knowledge-json">JSON</button><button class="text-button" data-action="export-knowledge-csv">CSV</button></div></div>
+      <div class="knowledge-list" id="knowledge-list"></div><div class="pagination" id="knowledge-pagination"></div>
+    </section>
+
+    <section id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+      <div class="page-heading"><div><p class="eyebrow">依据与范围</p><h1>找到原文，也看清边界。</h1><p class="intro">公开命名、作者定义和实际效果分别记录。来源数量不等于独立功能数量。</p></div><div class="quiet-stats" id="source-stats"></div></div>
+      <div class="source-method" id="source-method"></div>
+      <div class="source-list" id="source-list"></div>
+    </section>
+
+    <section id="view-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+      <div class="page-heading"><div><p class="eyebrow">工具访问</p><h1>把知识库接入工作流。</h1><p class="intro">检查服务后，使用查询、列表、详情与指令组合四个真实接口。下方只显示实际请求结果。</p></div></div>
+      <div class="connection-panel"><div class="connection-heading"><h2>服务连接</h2><span class="connection-state" id="connection-state">尚未检查</span></div><label for="mcp-endpoint">MCP 服务地址</label><div class="endpoint-row"><input id="mcp-endpoint" type="url" placeholder="https://你的服务地址/mcp" spellcheck="false"><button class="button primary" data-action="check-mcp" id="mcp-check-button">检查连接</button></div><p class="helper" id="mcp-endpoint-note">静态 Pages 需要填写独立服务地址。跨域访问由服务端允许的来源配置决定。</p><p class="connection-message" id="connection-message" role="status">尚未向服务发送请求。</p></div>
+      <div class="project-links" id="mcp-project-links"></div>
+      <div class="mcp-tools" id="mcp-tools"></div>
+      <div class="mcp-response"><div class="section-heading"><h2>实际调用结果</h2><button class="text-button" data-action="copy-mcp-result"><span data-icon="copy"></span>复制结果</button></div><p class="helper" id="mcp-response-label">尚未调用工具。</p><pre id="mcp-response-text" tabindex="0">连接检查通过后，可在上方选择工具并执行。</pre></div>
+    </section>
+
+    <section id="view-build" role="tabpanel" aria-labelledby="tab-build" hidden>
+      <div class="page-heading"><div><p class="eyebrow">可复用规范</p><h1>下一次，从这份 Prompt 开始。</h1><p class="intro">把目标、真实样例、数据结构、交互与部署要求写清楚。复制前可以直接修改。</p></div></div>
+      <p class="notice" id="build-note"></p><div class="build-panel"><div class="section-heading"><h2>完整构建 Prompt</h2><div class="button-row"><button class="text-button" data-action="reset-build">恢复原文</button><button class="button" data-action="download-build"><span data-icon="download"></span>Markdown</button><button class="button primary" data-action="copy-build"><span data-icon="copy"></span>复制全文</button></div></div><label class="sr-only" for="build-prompt">完整构建 Prompt，可编辑</label><textarea id="build-prompt" spellcheck="false"></textarea><p class="helper" id="build-prompt-meta"></p></div>
+    </section>
+    <footer class="site-footer"><span>Prompt Atlas <span id="footer-version"></span></span><div><button data-action="navigate" data-page="sources">来源与使用边界</button><button data-action="export-all">下载完整数据</button></div></footer>
+  </main>
+
+  <dialog class="item-dialog" id="item-dialog" aria-labelledby="item-title"><div class="dialog-toolbar"><div><p class="dialog-eyebrow" id="item-code"></p><h2 id="item-title"></h2></div><div class="dialog-toolbar-actions"><button class="text-button" data-action="copy-item-link" id="item-share-link"><span data-icon="copy"></span>复制链接</button><button class="icon-button" data-action="close-item" aria-label="关闭详情"><span data-icon="close"></span></button></div></div><div class="dialog-tabs" role="tablist" aria-label="条目详情"><button role="tab" data-action="item-tab" data-item-tab="example" aria-selected="true" class="is-active">样例</button><button role="tab" data-action="item-tab" data-item-tab="editor" aria-selected="false">编辑指令</button><button role="tab" data-action="item-tab" data-item-tab="source" aria-selected="false">来源与边界</button></div><div class="dialog-content" id="item-content"></div></dialog>
+  <dialog class="copy-dialog" id="copy-dialog" aria-labelledby="copy-title"><div class="dialog-toolbar"><h2 id="copy-title">手动复制</h2><button class="icon-button" data-action="close-copy" aria-label="关闭复制窗口"><span data-icon="close"></span></button></div><div class="copy-body"><p class="helper">浏览器未授予自动复制权限。请选中下方文字，再使用复制快捷键。</p><textarea id="manual-copy" aria-label="待复制文本"></textarea><button class="button" data-action="select-copy">全选文字</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

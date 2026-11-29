@@ -1,0 +1,53 @@
+{
+  "version": "2026-11-29.3",
+  "assets": [
+    {
+      "id": "watercolor-rabbit",
+      "path": "assets/examples/watercolor-rabbit.png",
+      "title": "兔子花园水彩示例",
+      "mediaType": "image/png",
+      "provenance": "generated-illustrative-sample",
+      "createdAt": "2026-11-29",
+      "generator": "OpenAI imagegen",
+      "generationPrompt": "Use case: illustration-story. Asset type: one original bitmap sample for a professional prompt knowledge gallery. Create a single 4:3 landscape children's watercolor illustration: an anthropomorphic small cream rabbit wearing muted dusty-blue overalls is watering one terracotta pot of white daisies beside a simple pale wooden potting bench. Clean white/off-white background with generous negative space, charming imperfect hand-drawn Procreate-style fine lines, translucent watercolor brushwork, clearly separated warm and cool values. Rabbit is a complete standing body, separate from bench and watering can. Naive vintage storybook warmth but no yellow cast, no gray fog, no 3D plastic, no glossy rendering. A concrete tiny narrative scene, not a collage. No text, border, watermark, labels or UI.",
+      "caption": "本项目生成的视觉用途示例；没有证明某条简称具有固定效果。",
+      "licenseStatus": "本项目生成的样例素材；未复刻来源作者样图。",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2527118,
+      "sha256": "c2ad66b79d51915684709347b8f4d67359abf560cbd05291d2101ac3d2d721d5"
+    },
+    {
+      "id": "ceramic-studio",
+      "path": "assets/examples/ceramic-studio.png",
+      "title": "陶瓷杯产品摄影示例",
+      "mediaType": "image/png",
+      "provenance": "generated-illustrative-sample",
+      "createdAt": "2026-11-29",
+      "generator": "OpenAI imagegen",
+      "generationPrompt": "Use case: product-mockup. Asset type: original photographic sample for a prompt knowledge gallery. One single 4:3 landscape professional studio photograph of a pale sage-green ceramic tea cup with a rounded handle on its matching saucer, a folded natural linen napkin and one small leafy sprig. Neutral very light gray seamless tabletop and background. Soft large window light from upper left, delicate clear shadow, true-to-life matte glazed ceramic material, restrained editorial product photography, crisp physical silhouette, no clutter. No text, logos, watermark, graphic overlays or UI. Keep one complete cup and saucer fully visible, moderately close, quiet premium product presentation.",
+      "caption": "本项目生成的视觉用途示例；没有证明某条简称具有固定效果。",
+      "licenseStatus": "本项目生成的样例素材；未复刻来源作者样图。",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1917832,
+      "sha256": "c72f49cdd2e88fe5ca3ff704728526374e02ea31296901698c995fc38609fd9f"
+    },
+    {
+      "id": "paper-cut-garden",
+      "path": "assets/examples/paper-cut-garden.png",
+      "title": "层叠剪纸花园示例",
+      "mediaType": "image/png",
+      "provenance": "generated-illustrative-sample",
+      "createdAt": "2026-11-29",
+      "generator": "OpenAI imagegen",
+      "generationPrompt": "Use case: stylized-concept. Asset type: one original style demonstration bitmap for a prompt knowledge gallery. A single 4:3 landscape handcrafted colored paper collage illustration: a simple round-eared small brown bear standing next to a strawberry plant in a light blue pot, holding a small strawberry. Actual cut-paper material language, layered flat matte paper, slightly imperfect cut contours, soft shallow contact shadows only, muted coral sage blue brown palette on clean warm-white paper. Strong clear silhouette, playful but restrained, generous negative space. One small complete scene, not a multi-panel board. No text, no labels, no UI, no watermark, no shiny 3D rendering.",
+      "caption": "本项目生成的视觉用途示例；没有证明某条简称具有固定效果。",
+      "licenseStatus": "本项目生成的样例素材；未复刻来源作者样图。",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2671278,
+      "sha256": "f13cf22bae52c3c386236abe0fd846e96b3c77022e5e8b6291fe71bf6f90d305"
+    }
+  ]
+}

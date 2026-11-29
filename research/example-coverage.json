@@ -1,0 +1,731 @@
+{
+  "canonicalItems": 1513,
+  "sampleCompleteItems": 89,
+  "galleryDistinctSamples": 76,
+  "recipeCount": 76,
+  "usedRecipes": 76,
+  "unusedRecipes": [],
+  "kinds": {
+    "text": 23,
+    "checklist": 20,
+    "table": 21,
+    "comparison": 11,
+    "code": 11,
+    "image": 3
+  },
+  "matches": [
+    {
+      "id": "kb-human-79a547",
+      "code": "/human",
+      "title": "自然表达",
+      "family": "rewrite",
+      "kind": "text",
+      "recipe": 1
+    },
+    {
+      "id": "kb-shorten-379420",
+      "code": "/shorten",
+      "title": "篇幅压缩",
+      "family": "compress",
+      "kind": "text",
+      "recipe": 8
+    },
+    {
+      "id": "kb-translate-7fd690",
+      "code": "/translate",
+      "title": "语言转换",
+      "family": "rewrite",
+      "kind": "text",
+      "recipe": 11
+    },
+    {
+      "id": "kb-clarify-c010d5",
+      "code": "/clarify",
+      "title": "澄清含糊表达",
+      "family": "rewrite",
+      "kind": "text",
+      "recipe": 67
+    },
+    {
+      "id": "kb-mirror-001547",
+      "code": "/mirror",
+      "title": "参照文风",
+      "family": "tone",
+      "kind": "text",
+      "recipe": 9
+    },
+    {
+      "id": "kb-tldr-c652ca",
+      "code": "TLDR",
+      "title": "要点摘要",
+      "family": "compress",
+      "kind": "checklist",
+      "recipe": 12
+    },
+    {
+      "id": "kb-table-0d4fc4",
+      "code": "TABLE",
+      "title": "表格组织",
+      "family": "format",
+      "kind": "table",
+      "recipe": 2
+    },
+    {
+      "id": "kb-checklist-6da624",
+      "code": "CHECKLIST",
+      "title": "可执行检查单",
+      "family": "format",
+      "kind": "checklist",
+      "recipe": 14
+    },
+    {
+      "id": "kb-steps-b7595e",
+      "code": "STEPS",
+      "title": "顺序操作步骤",
+      "family": "project",
+      "kind": "checklist",
+      "recipe": 27
+    },
+    {
+      "id": "kb-eli5-ff7d98",
+      "code": "ELI5",
+      "title": "入门解释",
+      "family": "explain",
+      "kind": "text",
+      "recipe": 3
+    },
+    {
+      "id": "kb-el10-b6e193",
+      "code": "EL10",
+      "title": "较有细节的入门解释",
+      "family": "explain",
+      "kind": "text",
+      "recipe": 72
+    },
+    {
+      "id": "kb-analogies-3d6b11",
+      "code": "/analogies",
+      "title": "类比解释",
+      "family": "explain",
+      "kind": "text",
+      "recipe": 58
+    },
+    {
+      "id": "kb-firstprinciples-609c20",
+      "code": "/firstprinciples",
+      "title": "拆解基本前提",
+      "family": "assumptions",
+      "kind": "table",
+      "recipe": 17
+    },
+    {
+      "id": "kb-quizme-344bfb",
+      "code": "QUIZME",
+      "title": "知识测验",
+      "family": "quiz",
+      "kind": "text",
+      "recipe": 6
+    },
+    {
+      "id": "kb-flashcards-92695d",
+      "code": "FLASHCARDS",
+      "title": "问答闪卡",
+      "family": "notes",
+      "kind": "table",
+      "recipe": 57
+    },
+    {
+      "id": "kb-socratic-c4454f",
+      "code": "SOCRATIC",
+      "title": "追问式学习",
+      "family": "teach",
+      "kind": "text",
+      "recipe": 5
+    },
+    {
+      "id": "kb-feynman-f1caa6",
+      "code": "FEYNMAN",
+      "title": "通俗复述检查",
+      "family": "teach",
+      "kind": "comparison",
+      "recipe": 4
+    },
+    {
+      "id": "kb-stepbystep-d7258a",
+      "code": "/stepbystep",
+      "title": "按步骤讲解",
+      "family": "teach",
+      "kind": "checklist",
+      "recipe": 27
+    },
+    {
+      "id": "kb-teachback-328fd4",
+      "code": "TEACHBACK",
+      "title": "复述检查理解",
+      "family": "teach",
+      "kind": "comparison",
+      "recipe": 4
+    },
+    {
+      "id": "kb-hooks10-1e7a3a",
+      "code": "HOOKS10",
+      "title": "十个开头候选",
+      "family": "hooks",
+      "kind": "checklist",
+      "recipe": 26
+    },
+    {
+      "id": "kb-ideas10-99a622",
+      "code": "IDEAS10",
+      "title": "十个创意方向",
+      "family": "ideas",
+      "kind": "checklist",
+      "recipe": 25
+    },
+    {
+      "id": "kb-alt3-ce2175",
+      "code": "ALT3",
+      "title": "三种备选",
+      "family": "ideas",
+      "kind": "comparison",
+      "recipe": 24
+    },
+    {
+      "id": "kb-nextstep-bd6792",
+      "code": "NEXTSTEP",
+      "title": "选择下一步动作",
+      "family": "project",
+      "kind": "text",
+      "recipe": 29
+    },
+    {
+      "id": "kb-prioritize-9cd9bd",
+      "code": "PRIORITIZE",
+      "title": "任务排序",
+      "family": "project",
+      "kind": "table",
+      "recipe": 61
+    },
+    {
+      "id": "kb-sop-346402",
+      "code": "SOP",
+      "title": "可复用操作流程",
+      "family": "project",
+      "kind": "table",
+      "recipe": 28
+    },
+    {
+      "id": "kb-roadmap-3de158",
+      "code": "ROADMAP",
+      "title": "分阶段路线",
+      "family": "project",
+      "kind": "checklist",
+      "recipe": 60
+    },
+    {
+      "id": "kb-factcheck-8e01a8",
+      "code": "FACTCHECK",
+      "title": "核对事实陈述",
+      "family": "evidence",
+      "kind": "table",
+      "recipe": 22
+    },
+    {
+      "id": "kb-extract-f1cf2f",
+      "code": "/extract",
+      "title": "提取指定信息",
+      "family": "retrieval",
+      "kind": "table",
+      "recipe": 15
+    },
+    {
+      "id": "kb-evidence-ee8250",
+      "code": "/evidence",
+      "title": "论据梳理",
+      "family": "evidence",
+      "kind": "table",
+      "recipe": 23
+    },
+    {
+      "id": "kb-proscons-2ac9d7",
+      "code": "PROSCONS",
+      "title": "比较优缺点",
+      "family": "decision",
+      "kind": "comparison",
+      "recipe": 18
+    },
+    {
+      "id": "kb-assumptions-3df701",
+      "code": "/assumptions",
+      "title": "列出关键前提",
+      "family": "assumptions",
+      "kind": "table",
+      "recipe": 66
+    },
+    {
+      "id": "kb-steelman-e5b315",
+      "code": "/steelman",
+      "title": "强化对立观点",
+      "family": "critical",
+      "kind": "text",
+      "recipe": 19
+    },
+    {
+      "id": "kb-redteam-00befd",
+      "code": "REDTEAM",
+      "title": "系统找出薄弱点",
+      "family": "critical",
+      "kind": "checklist",
+      "recipe": 21
+    },
+    {
+      "id": "kb-killcritic-e25f47",
+      "code": "KILLCRITIC",
+      "title": "严格挑错",
+      "family": "critical",
+      "kind": "checklist",
+      "recipe": 21
+    },
+    {
+      "id": "kb-premortem-65739e",
+      "code": "PREMORTEM",
+      "title": "从假设失败倒推",
+      "family": "critical",
+      "kind": "table",
+      "recipe": 20
+    },
+    {
+      "id": "kb-x10think-0db50d",
+      "code": "X10THINK",
+      "title": "加深分析要求",
+      "family": "systems",
+      "kind": "comparison",
+      "recipe": 16
+    },
+    {
+      "id": "kb-scamper-31fa3f",
+      "code": "SCAMPER",
+      "title": "创意变换",
+      "family": "ideas",
+      "kind": "checklist",
+      "recipe": 44
+    },
+    {
+      "id": "kb-swot-244bdf",
+      "code": "SWOT",
+      "title": "内外部条件分析",
+      "family": "strategy",
+      "kind": "table",
+      "recipe": 43
+    },
+    {
+      "id": "kb-aida-a3f9a9",
+      "code": "AIDA",
+      "title": "传播结构",
+      "family": "story",
+      "kind": "table",
+      "recipe": 41
+    },
+    {
+      "id": "kb-pas-7f1f07",
+      "code": "PAS",
+      "title": "问题解决结构",
+      "family": "story",
+      "kind": "table",
+      "recipe": 42
+    },
+    {
+      "id": "kb-bluf-cb5007",
+      "code": "BLUF",
+      "title": "结论前置",
+      "family": "compress",
+      "kind": "text",
+      "recipe": 13
+    },
+    {
+      "id": "kb-debug-0b8e9e",
+      "code": "DEBUG",
+      "title": "定位程序错误",
+      "family": "debug",
+      "kind": "comparison",
+      "recipe": 51
+    },
+    {
+      "id": "kb-step-3e64cc",
+      "code": "\\step",
+      "title": "分步解释",
+      "family": "teach",
+      "kind": "checklist",
+      "recipe": 27
+    },
+    {
+      "id": "kb-quiz-9d98ce",
+      "code": "\\quiz",
+      "title": "知识测验",
+      "family": "quiz",
+      "kind": "text",
+      "recipe": 6
+    },
+    {
+      "id": "kb-comment-c44bb2",
+      "code": "\\comment",
+      "title": "代码注释",
+      "family": "codereview",
+      "kind": "code",
+      "recipe": 50
+    },
+    {
+      "id": "kb-linebyline-47e5da",
+      "code": "\\linebyline",
+      "title": "逐行讲解",
+      "family": "codereview",
+      "kind": "table",
+      "recipe": 49
+    },
+    {
+      "id": "kb-test-9f86d0",
+      "code": "\\test",
+      "title": "设计测试",
+      "family": "test",
+      "kind": "table",
+      "recipe": 52
+    },
+    {
+      "id": "kb-json-02bd17",
+      "code": "\\json",
+      "title": "JSON结构",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 45
+    },
+    {
+      "id": "kb-csv-53bb9b",
+      "code": "\\csv",
+      "title": "CSV表格",
+      "family": "format",
+      "kind": "code",
+      "recipe": 46
+    },
+    {
+      "id": "kb-rubric-49672f",
+      "code": "\\rubric",
+      "title": "评价量表",
+      "family": "teach",
+      "kind": "table",
+      "recipe": 65
+    },
+    {
+      "id": "kb-prompt-cf0719",
+      "code": "\\prompt",
+      "title": "完善任务提示词",
+      "family": "prompt",
+      "kind": "code",
+      "recipe": 68
+    },
+    {
+      "id": "kb-jargonize-aeee9f",
+      "code": "JARGONIZE",
+      "title": "专业术语表达",
+      "family": "tone",
+      "kind": "text",
+      "recipe": 7
+    },
+    {
+      "id": "kb-treeofthoughts-d65555",
+      "code": "TREE_OF_THOUGHTS",
+      "title": "比较多个求解路径",
+      "family": "decision",
+      "kind": "comparison",
+      "recipe": 30
+    },
+    {
+      "id": "kb-eli10-a3aa44",
+      "code": "[eli10]",
+      "title": "十岁层级解释",
+      "family": "explain",
+      "kind": "text",
+      "recipe": 73
+    },
+    {
+      "id": "kb-email-822444",
+      "code": "[email]",
+      "title": "跟进邮件草稿",
+      "family": "negotiation",
+      "kind": "text",
+      "recipe": 62
+    },
+    {
+      "id": "kb-agenda-df71fb",
+      "code": "[agenda]",
+      "title": "会议议程",
+      "family": "meeting",
+      "kind": "checklist",
+      "recipe": 63
+    },
+    {
+      "id": "kb-reasoning-summary-2e93b5",
+      "code": "/steps",
+      "title": "分步分析摘要",
+      "family": "systems",
+      "kind": "comparison",
+      "recipe": 75
+    },
+    {
+      "id": "kb-hooks-a9fa9f",
+      "code": "/hooks",
+      "title": "内容开头候选",
+      "family": "hooks",
+      "kind": "checklist",
+      "recipe": 26
+    },
+    {
+      "id": "kb-mnemonic-dc11e5",
+      "code": "/mnemonic",
+      "title": "记忆提示",
+      "family": "memory",
+      "kind": "text",
+      "recipe": 59
+    },
+    {
+      "id": "kb-faq-30de18",
+      "code": "/faq",
+      "title": "常见问题",
+      "family": "format",
+      "kind": "table",
+      "recipe": 64
+    },
+    {
+      "id": "kb-mirror-thoughts-6af8a4",
+      "code": "/mirror",
+      "title": "回映个人想法",
+      "family": "reflection",
+      "kind": "checklist",
+      "recipe": 10
+    },
+    {
+      "id": "kb-email-general-6ce9b3",
+      "code": "/email",
+      "title": "一般邮件草稿",
+      "family": "negotiation",
+      "kind": "text",
+      "recipe": 62
+    },
+    {
+      "id": "kb-papercut3d-5cfc07",
+      "code": "/paper cut 3d",
+      "title": "立体剪纸",
+      "family": "material",
+      "kind": "image",
+      "recipe": 70
+    },
+    {
+      "id": "kb-extension-changelogs-daaf96",
+      "code": "/Changelogs",
+      "title": "变更记录",
+      "family": "codegenerate",
+      "kind": "checklist",
+      "recipe": 55
+    },
+    {
+      "id": "kb-extension-debug-26a555",
+      "code": "/Debug",
+      "title": "定位程序问题",
+      "family": "debug",
+      "kind": "comparison",
+      "recipe": 51
+    },
+    {
+      "id": "kb-extension-commit-a2114e",
+      "code": "/Commit",
+      "title": "提交说明",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 53
+    },
+    {
+      "id": "kb-extension-pr-18fb46",
+      "code": "/PR",
+      "title": "合并请求说明",
+      "family": "codegenerate",
+      "kind": "checklist",
+      "recipe": 54
+    },
+    {
+      "id": "kb-extension-regex-074b2a",
+      "code": "/Regex",
+      "title": "正则表达式",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 48
+    },
+    {
+      "id": "kb-extension-sql-046e86",
+      "code": "/SQL",
+      "title": "数据库查询",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 47
+    },
+    {
+      "id": "kb-extension-docs-e876bc",
+      "code": "/Docs",
+      "title": "程序文档",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 56
+    },
+    {
+      "id": "kb-extension-repair-json-516a20",
+      "code": "/JSON",
+      "title": "修复或格式化JSON",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 74
+    },
+    {
+      "id": "kb-extension-eli5-6782b4",
+      "code": "/ELI5",
+      "title": "零基础解释",
+      "family": "explain",
+      "kind": "text",
+      "recipe": 3
+    },
+    {
+      "id": "kb-roadmap-broad-b6cfa0",
+      "code": "/roadmap",
+      "title": "学习或执行路线",
+      "family": "project",
+      "kind": "checklist",
+      "recipe": 60
+    },
+    {
+      "id": "kb-productphoto-a3baea",
+      "code": "/productphoto",
+      "title": "产品摄影",
+      "family": "product",
+      "kind": "image",
+      "recipe": 71
+    },
+    {
+      "id": "kb-watercolor-427a4f",
+      "code": "/watercolor",
+      "title": "水彩表现",
+      "family": "artstyle",
+      "kind": "image",
+      "recipe": 69
+    },
+    {
+      "id": "kb-sql-4ec7c5",
+      "code": "/sql",
+      "title": "数据库查询",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 47
+    },
+    {
+      "id": "kb-regex-42d582",
+      "code": "/regex",
+      "title": "正则表达式",
+      "family": "codegenerate",
+      "kind": "code",
+      "recipe": 48
+    },
+    {
+      "id": "kb-thinking-6ee164",
+      "code": "/thinking",
+      "title": "呈现高层次分析摘要",
+      "family": "systems",
+      "kind": "text",
+      "recipe": 76
+    },
+    {
+      "id": "guide-tot",
+      "code": "ToT",
+      "title": "探索多条解题路线",
+      "family": "research-method",
+      "kind": "comparison",
+      "recipe": 30
+    },
+    {
+      "id": "guide-cove",
+      "code": "CoVe",
+      "title": "把关键主张逐条查证",
+      "family": "research-method",
+      "kind": "table",
+      "recipe": 31
+    },
+    {
+      "id": "guide-self-refine",
+      "code": "Self-Refine",
+      "title": "按标准反馈后修订",
+      "family": "research-method",
+      "kind": "comparison",
+      "recipe": 32
+    },
+    {
+      "id": "guide-few-shot",
+      "code": "Few-shot",
+      "title": "用少量范例说明标准",
+      "family": "research-method",
+      "kind": "table",
+      "recipe": 33
+    },
+    {
+      "id": "guide-web-search",
+      "code": "Web search",
+      "title": "联网查找当前信息",
+      "family": "official-search",
+      "kind": "table",
+      "recipe": 34
+    },
+    {
+      "id": "guide-deep-research",
+      "code": "/Deepresearch",
+      "title": "启动多来源深度研究",
+      "family": "official-search",
+      "kind": "checklist",
+      "recipe": 35
+    },
+    {
+      "id": "guide-study",
+      "code": "@study",
+      "title": "开启互动学习模式",
+      "family": "official-study",
+      "kind": "text",
+      "recipe": 36
+    },
+    {
+      "id": "guide-thinking",
+      "code": "Thinking",
+      "title": "选择界面提供的思考级别",
+      "family": "official-thinking",
+      "kind": "checklist",
+      "recipe": 37
+    },
+    {
+      "id": "guide-custom-instructions",
+      "code": "Custom Instructions",
+      "title": "保存长期偏好与简称约定",
+      "family": "official-custom",
+      "kind": "text",
+      "recipe": 38
+    },
+    {
+      "id": "guide-style-lock",
+      "code": "STYLE-LOCK",
+      "title": "锁定参考绘画语言",
+      "family": "custom-template",
+      "kind": "checklist",
+      "recipe": 39
+    },
+    {
+      "id": "guide-acceptance",
+      "code": "ACCEPTANCE",
+      "title": "用可观察证据验收交付",
+      "family": "custom-template",
+      "kind": "table",
+      "recipe": 40
+    }
+  ],
+  "knowledgeSha256": "e03327fb561b1099e04a8dac152c2f755f185812983fc4dc6c9dae3bbe79d172"
+}

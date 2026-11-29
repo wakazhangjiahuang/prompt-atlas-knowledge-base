@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "packageRevision": "v3-github-wakazhangjiahuang",
+  "status": "passed",
+  "repositoryTarget": "wakazhangjiahuang/prompt-atlas-knowledge-base",
+  "remoteCreated": false,
+  "githubPagesDeployed": false,
+  "archiveFileCount": 46,
+  "largestFileBytes": 14232039,
+  "htmlSha256": "cfb000031d60b45425073c91582e0735dad523a7ef9abd76b51e6a874c082bd1",
+  "knowledgeSha256": "e03327fb561b1099e04a8dac152c2f755f185812983fc4dc6c9dae3bbe79d172",
+  "checks": {
+    "zipCrc": true,
+    "completeIndependentBuild": true,
+    "rebuiltHtmlByteIdentical": true,
+    "knowledgeAndAssetsValidated": true,
+    "javascriptSyntax": true,
+    "shareUrlCases": 3,
+    "customRepositoryConfigurationSurvivesEnrichment": true,
+    "readmeLocalLinks": true,
+    "belowWebUploadFileLimits": true,
+    "oldPrivateSiteRemovedFromRuntime": true,
+    "noSiteIdentityFiles": true
+  },
+  "priorBrowserChecks": "See docs/verification.md; not all repeated for this packaging revision.",
+  "mcpSmokeReport": "research/mcp-full-data-report.json"
+}
