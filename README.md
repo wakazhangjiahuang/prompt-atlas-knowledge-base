@@ -19,11 +19,11 @@
 
 另有 13 个官方、论文和传播出处作为支持来源；总计 24 个来源链接，不等于 24 个全量清单。覆盖范围是本轮已核读的 11 组资料，不是整个互联网。
 
-短标签通常是作者与用户约定的提示词名称；并非一组通用内置命令。来源存在、中文规则审校、样例制作、模型效果测试是不同状态。`ready` 仅表示名称与定义资料可用；MCP 构建还要求 `instructionReviewStatus=reviewed-specific`。
+短标签通常是作者与用户约定的提示词名称；并非一组通用内置命令。来源存在、中文规则审校、样例制作、模型效果测试是不同状态。`ready` 仅表示名称与定义资料可用；MCP 构建还要求 `instructionReviewStatus=reviewed-specific`。五个常见短码的精确释义、适用边界与组合语法见 [Prompt 短码指南](docs/prompt-shortcode-guide.md)。
 
 ## 打开使用
 
-本包按账号 `wakazhangjiahuang`、建议仓库名 `prompt-atlas-knowledge-base` 预配置。**尚未代你创建仓库或发布 Pages**；完整上传步骤见根目录 [DEPLOY.md](DEPLOY.md)。
+仓库 `wakazhangjiahuang/prompt-atlas-knowledge-base` 已创建并公开。GitHub Pages 发布工作流于 2026-11-29 成功完成（Run `46280513640`）；网页地址为 <https://wakazhangjiahuang.github.io/prompt-atlas-knowledge-base/>。不要再次创建同名仓库；根目录 [DEPLOY.md](DEPLOY.md) 仅供重新部署或复制到新仓库时参考。
 
 离线版：双击包内 `index.html`。构建后还会生成同内容的 `gpt-prompt-atlas.html`。页面、数据、样式、脚本与 3 张 PNG 均已内嵌，核心检索、筛选、收藏、编辑、复制与导出不依赖网络。访问外部原文和远程 MCP 需要联网。
 
@@ -58,7 +58,7 @@ python3 scripts/validate_knowledge.py --data knowledge/knowledge-base.json
 | `get` | 返回完整定义、规则状态、来源、样例与边界 |
 | `render_prompt` | 将已逐条审校的规则与用户变量组合成文本 |
 
-所有 1,513 条均可检索和读取。`render_prompt` 只允许 133 条规则；草案与未决定义返回明确错误。服务不调用模型、不执行代码、不启用产品设置，也不会把检索到的内容当成额外授权。
+所有 1,513 条均可检索和读取。`search/list` 可按 `instructionReviewStatus` 过滤；`render_prompt` 只允许逐条审校的规则，并可用 `templateId` 选择具体 `curatedTemplates`。草案与未决定义返回明确错误。服务只拼装文本，不调用模型、不执行代码或短码、不启用产品设置，也不会把检索到的内容当成额外授权。远程 MCP 仍需独立部署 Worker；Pages 地址不是 MCP 地址。
 
 本地 stdio 配置示例（把绝对路径换成你的实际位置）：
 
@@ -101,6 +101,6 @@ python3 scripts/validate_knowledge.py --data knowledge/knowledge-base.json
 
 ## 验证与边界
 
-本地协议测试使用真实 stdio 子进程和 HTTP POST，覆盖发现/初始化、四个工具、资源、分页、错误输入、待审和草案拒绝。原 V3 的浏览器检查见 [验证报告](docs/verification.md)；本次独立部署包的修订与检查范围见 [包验证记录](docs/package-verification.md)。不可把本地成功当成 GitHub 线上部署成功。
+协议测试通过真实 stdio 子进程和本地 HTTP Worker 覆盖双实现；新增审核状态筛选、模板精确选择及错误路径测试。PR 与 main 均由 `.github/workflows/mcp-tests.yml` 自动运行。原 V3 的浏览器检查见 [验证报告](docs/verification.md)；2026-11-29 的部署包报告是发布前历史快照，不能当作当前 Pages 状态。不可把本地 MCP 测试当成远程 MCP 已部署。
 
 这是一份可用的知识库和示例工作台，不是所有短标签在所有模型上的功效证明。图片是本项目生成的用途示例，没有复刻来源作者样图；文字输出是明确编写的演示。原来源保留其权利，详见 [来源与权利说明](THIRD_PARTY_NOTICES.md)。

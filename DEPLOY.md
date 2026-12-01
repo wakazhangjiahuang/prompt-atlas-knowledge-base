@@ -1,14 +1,14 @@
 # 上传 GitHub 并发布网页
 
-这份完整包为账号 **wakazhangjiahuang** 准备，建议仓库名 **prompt-atlas-knowledge-base**。包内已有可打开的 `index.html`、全部源码、知识数据、3 张 PNG、MCP 实现和 Pages 工作流。无需在电脑上安装开发环境即可上传并部署网页。
+当前仓库 **wakazhangjiahuang/prompt-atlas-knowledge-base 已创建**，GitHub Pages 工作流已于 2026-11-29 成功发布（Run `46280513640`）。源码、知识数据、3 张 PNG、MCP 实现和 Pages 工作流均已在仓库中。
 
-**文中的仓库地址与网页地址是预设目标，不表示已经创建或发布。** 完成下面步骤后，以 GitHub 显示的成功部署地址为准。
+**本文件现作为重新部署、从完整包恢复或复制到另一个仓库的操作说明。** 如果你继续使用现有仓库，不要再次创建同名仓库；从第 2 步检查或更新文件开始即可。GitHub Pages 只负责静态网页，远程 MCP 仍需独立部署 Worker。
 
 ## 推荐：上传完整目录，用 GitHub Actions 自动构建
 
-### 1. 创建仓库
+### 1. 创建仓库（仅在复制到新仓库时）
 
-打开 <https://github.com/new>，确认 **Owner 为 wakazhangjiahuang**。
+如果只是更新现有仓库，跳过本节。只有准备复制到另一个仓库时，才打开 <https://github.com/new> 并确认 Owner。
 
 - Repository name：`prompt-atlas-knowledge-base`
 - Visibility：建议 `Public`，便于直接使用 GitHub Pages。

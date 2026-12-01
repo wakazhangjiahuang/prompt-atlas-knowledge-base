@@ -40,6 +40,7 @@ def fixture():
     items[6]["instructionReviewStatus"] = "reviewed-specific"
     items[7]["instructionReviewStatus"] = "unresolved"
     items[8]["instructionReviewStatus"] = None
+    items[6]["curatedTemplates"] = [{"id": "sample", "title": "审校模板", "prompt": "针对{{任务}}，用{{受众}}能理解的方式审查。依据{{材料}}。"}]
     return {"meta": {"version": "test-2026-11-29", "reviewedEffectCount": 0}, "categories": [{"id": "code"}, {"id": "research"}], "families": [{"id": "review"}], "sources": [{"id": "S01", "title": "Synthetic test source", "url": "https://example.com/source", "observationScope": "测试夹具"}], "items": items, "coverage": {"records": 65}}
 
 
@@ -191,7 +192,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(self.client.call(message), self.http(message)[2])
 
     def test_03_search_filters_and_exact_ranking(self):
-        for args, expected in [({"query": "/code0"}, "entry-000"), ({"query": "代码审查", "category": "code", "sourceId": "S01"}, "entry-000"), ({"query": "audit", "kind": "community-shorthand"}, "entry-000"), ({"query": "audit", "reviewStatus": "needs-review"}, "entry-001")]:
+        for args, expected in [({"query": "/code0"}, "entry-000"), ({"query": "代码审查", "category": "code", "sourceId": "S01"}, "entry-000"), ({"query": "audit", "kind": "community-shorthand"}, "entry-000"), ({"query": "audit", "reviewStatus": "needs-review"}, "entry-001"), ({"query": "audit", "instructionReviewStatus": "reviewed-specific"}, "entry-006")]:
             message = self.tool_request("search", args)
             local = self.payload(self.client.call(message))
             online = self.payload(self.http(message)[2])
@@ -253,6 +254,19 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(payload["execution"], "text-only")
         unresolved = self.payload(self.client.call(self.tool_request("render_prompt", {"id": "entry-000"})))
         self.assertEqual(unresolved["unresolvedVariables"], ["任务", "受众", "材料"])
+        selected_args = {"id": "entry-006", "task": "执行任务", "templateId": "sample", "variables": {"受众": "新手", "材料": "样本资料"}}
+        selected_message = self.tool_request("render_prompt", selected_args)
+        selected_local = self.payload(self.client.call(selected_message))
+        self.assertEqual(selected_local, self.payload(self.http(selected_message)[2]))
+        self.assertEqual(selected_local["templateId"], "sample")
+        self.assertEqual(selected_local["templateTitle"], "审校模板")
+        self.assertIn("新手", selected_local["prompt"])
+        self.assertIn("执行任务", selected_local["prompt"])
+        self.assertIn("样本资料", selected_local["prompt"])
+        self.assertNotIn("{{", selected_local["prompt"])
+        missing = self.client.call(self.tool_request("render_prompt", {"id": "entry-006", "templateId": "missing"}))
+        self.assertTrue(missing["result"]["isError"])
+        self.assertEqual(missing["result"]["structuredContent"]["error"]["code"], "TEMPLATE_NOT_FOUND")
 
     def test_07_review_required_or_empty_instruction_cannot_render(self):
         for entry_id in ["entry-001", "entry-003", "entry-004"]:
@@ -266,7 +280,7 @@ class ProtocolTests(unittest.TestCase):
             self.assertFalse(item["canRender"])
 
     def test_08_tool_parameter_failures(self):
-        for name, args in [("search", {}), ("search", {"query": ""}), ("list", {"limit": 0}), ("list", {"limit": True}), ("list", {"limit": 51}), ("list", {"cursor": "bad"}), ("get", {"id": "unknown"}), ("get", {"id": "entry-000", "write": True}), ("render_prompt", {"id": "entry-000", "variables": {"x": 3}}), ("render_prompt", {"id": "entry-000", "mode": "execute"})]:
+        for name, args in [("search", {}), ("search", {"query": ""}), ("list", {"limit": 0}), ("list", {"limit": True}), ("list", {"limit": 51}), ("list", {"cursor": "bad"}), ("get", {"id": "unknown"}), ("get", {"id": "entry-000", "write": True}), ("render_prompt", {"id": "entry-000", "variables": {"x": 3}}), ("render_prompt", {"id": "entry-000", "mode": "execute"}), ("render_prompt", {"id": "entry-006", "templateId": "missing"})]:
             message = self.tool_request(name, args)
             local = self.client.call(message)
             self.assertEqual(local, self.http(message)[2])

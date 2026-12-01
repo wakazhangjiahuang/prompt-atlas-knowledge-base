@@ -1,0 +1,37 @@
+name: MCP protocol and data regression
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate canonical data and source mapping
+        run: |
+          python3 scripts/validate_assets.py
+          python3 scripts/validate_knowledge.py --data knowledge/knowledge-base.json
+      - name: Check Worker syntax
+        run: node --check mcp/worker-runtime.mjs
+      - name: Run real stdio and loopback HTTP protocol tests
+        run: python3 tests/test_protocol.py
+      - name: Smoke-test all canonical entries and resources over both transports
+        run: |
+          python3 scripts/smoke_mcp.py \
+            --data knowledge/knowledge-base.json \
+            --html index.html \
+            --report /tmp/mcp-data-smoke-report.json
+          cat /tmp/mcp-data-smoke-report.json
