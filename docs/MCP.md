@@ -1,6 +1,6 @@
 # GPT Prompt Atlas：只读 MCP 接入
 
-这套服务让支持 MCP 的客户端查找知识库条目、读取来源与限制，并把已审核的定义拼成可复制的提示词。四个工具均只读：`search`、`list`、`get`、`render_prompt`。它不调用语言模型，不把社区标签解释成隐藏开关，不执行用户输入中的代码或命令，也不访问条目中的外部链接。
+这套服务让支持 MCP 的客户端查找知识库条目、按审核状态筛选、读取来源与限制，并把已审核的定义或指定的 `curatedTemplates` 拼成可复制的提示词。四个工具均只读：`search`、`list`、`get`、`render_prompt`。它不调用语言模型，不把社区标签解释成隐藏开关，不执行用户输入中的代码或命令，也不访问条目中的外部链接。
 
 ## 三种使用方式
 
@@ -40,7 +40,7 @@ tests/http_bridge.mjs    仅供本地测试的 Node HTTP 桥接器
 
 `items` 是工具的唯一条目数据源。每条必须有唯一、稳定的 `id`，使用字母、数字、点、下划线或连字符，长度不超过 128。查询保留原始 `sourceIds`、证据与审核字段，不把同名异义条目混为一条。
 
-渲染优先使用 `prompt`，否则使用 `instruction`；摘要优先使用 `meaning`，否则使用 `summary`；实现类型优先使用 `implementationType`，否则使用 `kind`。`acceptance` 和 `limitation` / `limitations` 同时支持字符串或字符串数组。
+渲染默认优先使用 `prompt`，否则使用 `instruction`；调用方可用精确 `templateId` 选择条目 `curatedTemplates` 中的模板。摘要优先使用 `meaning`，否则使用 `summary`；实现类型优先使用 `implementationType`，否则使用 `kind`。`acceptance` 和 `limitation` / `limitations` 同时支持字符串或字符串数组。
 
 渲染采用两个独立门槛，不能把“定义已核对”等同于“执行规则已逐条审校”：
 
@@ -149,14 +149,14 @@ Mcp-Method: server/discover
 
 | 工具 | 参数 | 返回核心字段 |
 | --- | --- | --- |
-| `search` | `query` 必填；可选 `category/family/sourceId/kind/reviewStatus/limit/cursor` | `items/total/nextCursor/datasetVersion` |
+| `search` | `query` 必填；可选 `category/family/sourceId/kind/reviewStatus/instructionReviewStatus/limit/cursor` | `items/total/nextCursor/datasetVersion` |
 | `list` | 与 search 相同的筛选和分页参数，不含 query | 同上 |
 | `get` | `id` 必填 | `entry/sources/limitations/canRender/reviewStatus/instructionReviewStatus/datasetVersion` |
-| `render_prompt` | `id` 必填；可选 `task/material/variables/mode` | `prompt/unresolvedVariables/acceptance/limitations/sources/execution/modelInvoked` |
+| `render_prompt` | `id` 必填；可选 `task/material/variables/mode/templateId` | `prompt/templateId/templateTitle/unresolvedVariables/acceptance/limitations/sources/execution/modelInvoked` |
 
-`limit` 默认为 20，最大 50。搜索是确定性的关键词匹配，多个空白分隔的词都需命中；代码精确匹配优先，不是语义向量搜索或网络搜索。游标与数据指纹、工具、筛选条件、页大小绑定；改条件或数据更新后，应从不带 cursor 的请求重新开始。
+`limit` 默认为 20，最大 50。`instructionReviewStatus` 可直接筛选 `reviewed-specific`、`draft`、`unresolved` 或兼容旧数据状态。搜索是确定性的关键词匹配，多个空白分隔的词都需命中；代码精确匹配优先，不是语义向量搜索或网络搜索。游标与数据指纹、工具、筛选条件、页大小绑定；改条件或数据更新后，应从不带 cursor 的请求重新开始。
 
-`render_prompt` 的 `variables` 是最多 32 项的字符串映射。规则中的 `{{变量名}}` 只做一次字面替换；值中的代码、命令或嵌套 `{{...}}` 不会求值。`task` 同时可填充 `{{任务}}` / `{{task}}`，`material` 可填充 `{{材料}}` / `{{素材}}` / `{{material}}`，显式 variables 优先。未填变量保留在文本中，并列于 `unresolvedVariables`。`mode` 可取 `standard` 或 `brief`。
+`render_prompt` 的 `variables` 是最多 32 项的字符串映射。可选 `templateId` 必须与 `curatedTemplates[].id` 精确匹配；不匹配时返回 `TEMPLATE_NOT_FOUND`，不会猜测或自动选择模板。未提供 `templateId` 时保持旧行为，使用条目默认 `prompt` 或 `instruction`。规则中的 `{{变量名}}` 只做一次字面替换；值中的代码、命令或嵌套 `{{...}}` 不会求值。`task` 同时可填充 `{{任务}}` / `{{task}}`，`material` 可填充 `{{材料}}` / `{{素材}}` / `{{material}}`，显式 variables 优先。未填变量保留在文本中，并列于 `unresolvedVariables`。`mode` 可取 `standard` 或 `brief`。模板选择只负责拼装文本，不会执行短码、调用模型或证明模型效果。社区短标签的定义与使用边界见 [Prompt 短码与控制头规范](prompt-shortcode-guide.md)。
 
 每次工具调用成功或可修正的业务失败，都返回文本 content 和相同内容的 `structuredContent`。调用端必须读取 `isError`；HTTP 200 不能代替工具执行成功判断。
 

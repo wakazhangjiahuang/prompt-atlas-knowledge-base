@@ -37,14 +37,14 @@ function stringArg(args, key, max = 200, required = false) {
   if (typeof args[key] !== 'string' || args[key].length > max || (required && !args[key].trim())) throw new ToolError('INVALID_ARGUMENTS', key + ' 必须为' + (required ? '非空' : '') + '字符串，最多 ' + max + ' 字符。');
   return args[key];
 }
-const filterProperties = Object.fromEntries(['category', 'family', 'sourceId', 'kind', 'reviewStatus'].map(k => [k, {type: 'string', maxLength: 128}]));
+const filterProperties = Object.fromEntries(['category', 'family', 'sourceId', 'kind', 'reviewStatus', 'instructionReviewStatus'].map(k => [k, {type: 'string', maxLength: 128}]));
 const pagingProperties = {limit: {type: 'integer', minimum: 1, maximum: PAGE_SIZE, default: 20}, cursor: {type: 'string', maxLength: 2048}};
 const schema = (properties, required = []) => ({type: 'object', properties, required, additionalProperties: false});
 const tool = (name, description, inputSchema) => ({name, description, inputSchema, outputSchema: {type: 'object'}, annotations: {readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false}});
 export const TOOLS = [
   tool('get', '按稳定 ID 读取完整条目、来源、证据、审核状态及适用边界；不会访问来源网页。', schema({id: {type: 'string', minLength: 1, maxLength: 128}}, ['id'])),
   tool('list', '按分类、家族、来源、实现类型和审核状态分页列出条目；返回的 ready 不代表效果实测。', schema({...filterProperties, ...pagingProperties})),
-  tool('render_prompt', '仅对定义 ready 且规则已逐条审校的条目拼装文本。若存在 instructionReviewStatus，必须为 reviewed-specific；draft/unresolved 拒绝，缺字段仅兼容旧数据。返回验收、边界、来源及未填变量；不调用 AI 或执行短码。', schema({id: {type: 'string', minLength: 1, maxLength: 128}, task: {type: 'string', maxLength: 16000}, material: {type: 'string', maxLength: 64000}, variables: {type: 'object', maxProperties: 32, additionalProperties: {type: 'string', maxLength: 16000}}, mode: {type: 'string', enum: ['standard', 'brief']}}, ['id'])),
+  tool('render_prompt', '仅对定义 ready 且规则已逐条审校的条目拼装文本。若存在 instructionReviewStatus，必须为 reviewed-specific；draft/unresolved 拒绝，缺字段仅兼容旧数据。可用 templateId 选择已审校 curatedTemplates；返回验收、边界、来源及未填变量；不调用 AI 或执行短码。', schema({id: {type: 'string', minLength: 1, maxLength: 128}, task: {type: 'string', maxLength: 16000}, material: {type: 'string', maxLength: 64000}, variables: {type: 'object', maxProperties: 32, additionalProperties: {type: 'string', maxLength: 16000}}, mode: {type: 'string', enum: ['standard', 'brief']}, templateId: {type: 'string', minLength: 1, maxLength: 128}}, ['id'])),
   tool('search', '在代码、中文释义、别名和执行规则中做确定性的关键词检索；没有联网检索或模型排序。多个词按 AND 匹配。', schema({query: {type: 'string', minLength: 1, maxLength: 200}, ...filterProperties, ...pagingProperties}, ['query'])),
 ];
 const TOOL_NAMES = new Set(TOOLS.map(x => x.name));
@@ -101,7 +101,13 @@ export async function createAtlasService(data) {
     const limit = args.limit === undefined ? 20 : args.limit;
     if (!Number.isInteger(limit) || limit < 1 || limit > PAGE_SIZE) throw new ToolError('INVALID_ARGUMENTS', 'limit 必须为 1–50 的整数。');
     const words = lower(query).split(/\s+/u).filter(Boolean);
-    let found = ordered.filter(item => Object.entries(filters).every(([key, value]) => key === 'sourceId' ? array(item.sourceIds).includes(value) : key === 'kind' ? kind(item) === value : key === 'reviewStatus' ? (item.reviewStatus || 'needs-review') === value : item[key] === value));
+    let found = ordered.filter(item => Object.entries(filters).every(([key, value]) => {
+      if (key === 'sourceId') return array(item.sourceIds).includes(value);
+      if (key === 'kind') return kind(item) === value;
+      if (key === 'reviewStatus') return (item.reviewStatus || 'needs-review') === value;
+      if (key === 'instructionReviewStatus') return instructionReview(item) === value;
+      return item[key] === value;
+    }));
     if (words.length) {
       found = found.map(item => {
         const code = lower(item.code || item.name), title = lower(item.title), aliases = lower(array(item.aliases).join(' '));
@@ -112,11 +118,12 @@ export async function createAtlasService(data) {
     return page(found.map(summary), limit, cursor, {method: search ? 'search' : 'list', query: lower(query), filters, limit});
   }
   function renderPrompt(args) {
-    plainParams(args, ['id', 'task', 'material', 'variables', 'mode'], ['id']);
+    plainParams(args, ['id', 'task', 'material', 'variables', 'mode', 'templateId'], ['id']);
     const id = stringArg(args, 'id', 128, true), item = entry(id);
     if (!definitionReady(item)) throw new ToolError('ENTRY_NOT_READY', '定义未完备或尚未通过资料审核，此条目仅供检索，不自动构建提示词。', {id, reviewStatus: item.reviewStatus || 'needs-review'});
     if (!rulesReviewed(item)) throw new ToolError('RULE_NOT_REVIEWED', '规则仍是草案，可用get读取定义与出处；逐条校正后再构建。', {id, reviewStatus: item.reviewStatus, instructionReviewStatus: instructionReview(item)});
     const task = stringArg(args, 'task', 16000), material = stringArg(args, 'material', 64000);
+    const templateId = stringArg(args, 'templateId', 128);
     const mode = args.mode ?? 'standard';
     if (!['standard', 'brief'].includes(mode)) throw new ToolError('INVALID_ARGUMENTS', 'mode 必须为 standard 或 brief。');
     const variables = args.variables ?? {};
@@ -124,19 +131,35 @@ export async function createAtlasService(data) {
     const replacements = new Map(Object.entries(variables));
     if (task !== undefined) for (const key of ['任务', 'task']) if (!replacements.has(key)) replacements.set(key, task);
     if (material !== undefined) for (const key of ['材料', '素材', 'material']) if (!replacements.has(key)) replacements.set(key, material);
+    // Select only an exact, pre-reviewed template; never guess a template by position or label.
+    let templateTitle = null;
+    let template;
+    if (templateId === undefined) {
+      template = String(item.prompt || item.instruction);
+    } else {
+      const templates = array(item.curatedTemplates);
+      const selected = templates.find(value => isObject(value) && value.id === templateId && typeof value.prompt === 'string' && value.prompt.trim());
+      if (!selected) {
+        const availableTemplateIds = templates.filter(value => isObject(value) && typeof value.id === 'string').map(value => value.id);
+        throw new ToolError('TEMPLATE_NOT_FOUND', '未找到可用模板：' + templateId, {id, templateId, availableTemplateIds});
+      }
+      template = selected.prompt;
+      templateTitle = selected.title || templateId;
+    }
     // One literal replacement pass: user-supplied values are never evaluated or recursively interpolated.
-    const template = String(item.prompt || item.instruction);
     const unresolved = new Set();
     const rendered = template.replace(/\{\{\s*([^{}]+?)\s*\}\}/gu, (match, key) => { key = key.trim(); if (replacements.has(key)) return replacements.get(key); unresolved.add(key); return match; });
     const accepts = strings(item.acceptance), bounds = limitations(item), sources = itemSources(item);
-    const sections = ['【条目】\n' + (item.code || item.name || item.id) + ' · ' + (item.title || ''), '【执行规则】\n' + rendered];
+    const sections = ['【条目】\n' + (item.code || item.name || item.id) + ' · ' + (item.title || '')];
+    if (templateTitle) sections.push('【模板】\n' + templateTitle);
+    sections.push('【执行规则】\n' + rendered);
     if (task !== undefined) sections.push('【我的任务】\n' + task);
     if (material !== undefined) sections.push('【已有材料】\n' + material);
     if (accepts.length) sections.push('【验收标准】\n' + accepts.map(x => '- ' + x).join('\n'));
     if (bounds.length) sections.push('【适用边界】\n' + bounds.map(x => '- ' + x).join('\n'));
     sections.push('【输出约束】\n' + (mode === 'brief' ? '结论在前，保持简短；保留关键事实与必要限制。' : '按任务需要组织答案，给出必要依据或示例。') + '\n缺失信息请标注，不把推测写成已核实事实。');
     if (sources.length) sections.push('【来源参考】\n' + sources.map(s => '- ' + (s.title || s.name || s.id) + (s.url ? ' ' + s.url : '')).join('\n'));
-    return {id, prompt: sections.join('\n\n'), unresolvedVariables: [...unresolved].sort(), providedVariables: Object.keys(variables).sort(), mode, acceptance: accepts, limitations: bounds, sources, reviewStatus: item.reviewStatus, instructionReviewStatus: instructionReview(item), datasetVersion: version, execution: 'text-only', modelInvoked: false, note: '这是按条目规则拼装的提示词文本；尚未执行任务，也不代表模型效果验证。'};
+    return {id, prompt: sections.join('\n\n'), unresolvedVariables: [...unresolved].sort(), providedVariables: Object.keys(variables).sort(), mode, templateId: templateId ?? null, templateTitle, acceptance: accepts, limitations: bounds, sources, reviewStatus: item.reviewStatus, instructionReviewStatus: instructionReview(item), datasetVersion: version, execution: 'text-only', modelInvoked: false, note: '这是按条目规则拼装的提示词文本；尚未执行任务，也不代表模型效果验证。'};
   }
   async function callTool(name, args) {
     if (!TOOL_NAMES.has(name)) throw new RpcError(-32602, 'Unknown tool: ' + name);

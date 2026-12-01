@@ -1,5 +1,7 @@
 # 独立 GitHub 部署包检查
 
+> **历史快照说明：** 本文记录 2026-11-29 发布前的离线部署包检查，不代表当前 GitHub 仓库或 Pages 的实时状态。仓库后来已创建，Pages 工作流已成功运行；当前状态以 README 和最新 Actions 记录为准。
+
 日期：2026-11-29。目标账号：`wakazhangjiahuang`。建议仓库名：`prompt-atlas-knowledge-base`。
 
 本次在原 V3 的独立源码包上修订部署部分，没有扩增知识条目或新增样例。

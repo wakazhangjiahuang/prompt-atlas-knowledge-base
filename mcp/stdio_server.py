@@ -96,7 +96,7 @@ def string_arg(args, key, maximum=200, required=False):
     return value
 
 
-FILTERS = ("category", "family", "sourceId", "kind", "reviewStatus")
+FILTERS = ("category", "family", "sourceId", "kind", "reviewStatus", "instructionReviewStatus")
 FILTER_PROPERTIES = {key: {"type": "string", "maxLength": 128} for key in FILTERS}
 PAGING_PROPERTIES = {"limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 20}, "cursor": {"type": "string", "maxLength": 2048}}
 
@@ -112,7 +112,7 @@ def tool(name, description, input_schema):
 TOOLS = [
     tool("get", "按稳定 ID 读取完整条目、来源、证据、审核状态及适用边界；不会访问来源网页。", schema({"id": {"type": "string", "minLength": 1, "maxLength": 128}}, ["id"])),
     tool("list", "按分类、家族、来源、实现类型和审核状态分页列出条目；返回的 ready 不代表效果实测。", schema({**FILTER_PROPERTIES, **PAGING_PROPERTIES})),
-    tool("render_prompt", "仅对定义 ready 且规则已逐条审校的条目拼装文本。若存在 instructionReviewStatus，必须为 reviewed-specific；draft/unresolved 拒绝，缺字段仅兼容旧数据。返回验收、边界、来源及未填变量；不调用 AI 或执行短码。", schema({"id": {"type": "string", "minLength": 1, "maxLength": 128}, "task": {"type": "string", "maxLength": 16000}, "material": {"type": "string", "maxLength": 64000}, "variables": {"type": "object", "maxProperties": 32, "additionalProperties": {"type": "string", "maxLength": 16000}}, "mode": {"type": "string", "enum": ["standard", "brief"]}}, ["id"])),
+    tool("render_prompt", "仅对定义 ready 且规则已逐条审校的条目拼装文本。若存在 instructionReviewStatus，必须为 reviewed-specific；draft/unresolved 拒绝，缺字段仅兼容旧数据。可用 templateId 选择已审校 curatedTemplates；返回验收、边界、来源及未填变量；不调用 AI 或执行短码。", schema({"id": {"type": "string", "minLength": 1, "maxLength": 128}, "task": {"type": "string", "maxLength": 16000}, "material": {"type": "string", "maxLength": 64000}, "variables": {"type": "object", "maxProperties": 32, "additionalProperties": {"type": "string", "maxLength": 16000}}, "mode": {"type": "string", "enum": ["standard", "brief"]}, "templateId": {"type": "string", "minLength": 1, "maxLength": 128}}, ["id"])),
     tool("search", "在代码、中文释义、别名和执行规则中做确定性的关键词检索；没有联网检索或模型排序。多个词按 AND 匹配。", schema({"query": {"type": "string", "minLength": 1, "maxLength": 200}, **FILTER_PROPERTIES, **PAGING_PROPERTIES}, ["query"])),
 ]
 TOOL_NAMES = {item["name"] for item in TOOLS}
@@ -215,7 +215,16 @@ class AtlasService:
                 if key == "sourceId":
                     if value not in arr(item.get("sourceIds")):
                         return False
-                elif (self.kind(item) if key == "kind" else item.get("reviewStatus") or "needs-review" if key == "reviewStatus" else item.get(key)) != value:
+                elif key == "kind":
+                    if self.kind(item) != value:
+                        return False
+                elif key == "reviewStatus":
+                    if (item.get("reviewStatus") or "needs-review") != value:
+                        return False
+                elif key == "instructionReviewStatus":
+                    if self.instruction_review(item) != value:
+                        return False
+                elif item.get(key) != value:
                     return False
             return True
 
@@ -232,7 +241,7 @@ class AtlasService:
         return self.page([self.summary(item) for item in found], limit, cursor, {"method": "search" if search else "list", "query": normalized(query), "filters": filters, "limit": limit})
 
     def render_prompt(self, args):
-        check_args(args, ["id", "task", "material", "variables", "mode"], ["id"])
+        check_args(args, ["id", "task", "material", "variables", "mode", "templateId"], ["id"])
         entry_id = string_arg(args, "id", 128, True)
         item = self.entry(entry_id)
         if not self.definition_ready(item):
@@ -240,6 +249,7 @@ class AtlasService:
         if not self.rules_reviewed(item):
             raise ToolError("RULE_NOT_REVIEWED", "规则仍是草案，可用get读取定义与出处；逐条校正后再构建。", {"id": entry_id, "reviewStatus": item["reviewStatus"], "instructionReviewStatus": self.instruction_review(item)})
         task, material = string_arg(args, "task", 16000), string_arg(args, "material", 64000)
+        template_id = string_arg(args, "templateId", 128)
         mode, variables = args.get("mode", "standard"), args.get("variables", {})
         if mode not in ("standard", "brief"):
             raise ToolError("INVALID_ARGUMENTS", "mode 必须为 standard 或 brief。")
@@ -252,6 +262,17 @@ class AtlasService:
         if material is not None:
             for key in ["材料", "素材", "material"]:
                 replacements.setdefault(key, material)
+        template_title = None
+        if template_id is None:
+            template = str(item.get("prompt") or item.get("instruction"))
+        else:
+            templates = arr(item.get("curatedTemplates"))
+            selected = next((value for value in templates if isinstance(value, dict) and value.get("id") == template_id and isinstance(value.get("prompt"), str) and value["prompt"].strip()), None)
+            if selected is None:
+                available = [value.get("id") for value in templates if isinstance(value, dict) and isinstance(value.get("id"), str)]
+                raise ToolError("TEMPLATE_NOT_FOUND", f"未找到可用模板：{template_id}", {"id": entry_id, "templateId": template_id, "availableTemplateIds": available})
+            template = selected["prompt"]
+            template_title = selected.get("title") or template_id
         unresolved = set()
 
         def substitute(match):
@@ -261,9 +282,12 @@ class AtlasService:
             unresolved.add(key)
             return match.group(0)
 
-        rendered = re.sub(r"\{\{\s*([^{}]+?)\s*\}\}", substitute, str(item.get("prompt") or item.get("instruction")))
+        rendered = re.sub(r"\{\{\s*([^{}]+?)\s*\}\}", substitute, template)
         accepts, bounds, sources = strings(item.get("acceptance")), self.limitations(item), self.item_sources(item)
-        sections = ["【条目】\n" + (item.get("code") or item.get("name") or item["id"]) + " · " + (item.get("title") or ""), "【执行规则】\n" + rendered]
+        sections = ["【条目】\n" + (item.get("code") or item.get("name") or item["id"]) + " · " + (item.get("title") or "")]
+        if template_title:
+            sections.append("【模板】\n" + template_title)
+        sections.append("【执行规则】\n" + rendered)
         if task is not None:
             sections.append("【我的任务】\n" + task)
         if material is not None:
@@ -275,7 +299,7 @@ class AtlasService:
         sections.append("【输出约束】\n" + ("结论在前，保持简短；保留关键事实与必要限制。" if mode == "brief" else "按任务需要组织答案，给出必要依据或示例。") + "\n缺失信息请标注，不把推测写成已核实事实。")
         if sources:
             sections.append("【来源参考】\n" + "\n".join("- " + (source.get("title") or source.get("name") or source["id"]) + (" " + source["url"] if source.get("url") else "") for source in sources))
-        return {"id": entry_id, "prompt": "\n\n".join(sections), "unresolvedVariables": sorted(unresolved), "providedVariables": sorted(variables), "mode": mode, "acceptance": accepts, "limitations": bounds, "sources": sources, "reviewStatus": item["reviewStatus"], "instructionReviewStatus": self.instruction_review(item), "datasetVersion": self.version, "execution": "text-only", "modelInvoked": False, "note": "这是按条目规则拼装的提示词文本；尚未执行任务，也不代表模型效果验证。"}
+        return {"id": entry_id, "prompt": "\n\n".join(sections), "unresolvedVariables": sorted(unresolved), "providedVariables": sorted(variables), "mode": mode, "templateId": template_id, "templateTitle": template_title, "acceptance": accepts, "limitations": bounds, "sources": sources, "reviewStatus": item["reviewStatus"], "instructionReviewStatus": self.instruction_review(item), "datasetVersion": self.version, "execution": "text-only", "modelInvoked": False, "note": "这是按条目规则拼装的提示词文本；尚未执行任务，也不代表模型效果验证。"}
 
     def call_tool(self, name, args):
         if name not in TOOL_NAMES:
